@@ -24,9 +24,22 @@ Run it locally with any static server, for example `python3 -m http.server 8962`
 
 **Add, highlight, link.** One box takes a link (or words, to search the archives); an Upload button, or dropping a file anywhere on the page, takes a file from your computer. Either way you land in a reader. Highlight any text and a bar pinned to the bottom quotes what you highlighted and counts its words, shows the link to exactly that text (with a little of the text around it, so it reads in place), and offers **Copy link** and **Keep in list**. Opening that link shows the passage highlighted in its context. The reader pages through the document and says where you are as a share of the whole; a slider jumps to any point. **Find words in this document** lists every match with its own **Copy link**.
 
-The list on the left names each passage by its own opening words and counts its words, so nothing in it is a number you have to decode. There is no hex view and no box for typing a range: highlight the words instead. Files that are not text (a picture, a PDF) say so rather than showing their contents.
+The list on the left names each passage by its own opening words and counts its words, so nothing in it is a number you have to decode. There is no hex view and no box for typing a range: highlight the words instead. Files that are not text (a picture) say so rather than showing their contents. A PDF offers to be read (next section).
 
 **Uploaded files.** A file you upload is read in your browser and never sent anywhere. It is named by the SHA-256 of its bytes (`u=local:<hash>`, plus its file name as `n=`), so a link to it identifies the exact bytes, and whoever opens the link is asked to upload the same file; a different file is refused. That makes the link a verifiable citation, but not something a stranger can open without the file. A file up to 100 MB is held in memory.
+
+**PDFs, read with OCR where needed.** Open a PDF (a link or an upload) and press **Read this PDF**. Everything runs in your browser. [pdf.js](https://github.com/mozilla/pdf.js) pulls out each page's text layer; [Alhazen](vendor/ALHAZEN.txt) says, page by page, whether that layer has words (a page it reports as `needs_ocr`, or with almost no letters, or mostly mojibake, goes to OCR instead) and spots tables; [Tesseract](https://github.com/naptha/tesseract.js) reads the pages that need it. You get four files, shown side by side with the raw PDF, each downloadable (or all four as one zip):
+
+| file | what it is |
+| --- | --- |
+| the **raw PDF** | untouched; its SHA-256 is what everything else points back to |
+| **`name.pdf.txt`** | UTF-8 text, one line per line of the page, pages separated by a form feed (U+000C). This is a source of its own (`u=local:<its SHA-256>&d=<the PDF's SHA-256>`), so highlighting in it gives byte-exact passage links like any other text |
+| **`name.pdf.linemap.json`** | for every line: its byte offset and length in the text, its page, its box on the page (PDF points, rotation applied), whether it came from the text layer or OCR, and OCR confidence |
+| **`name.pdf.provenance.json`** | how the text was made: the raw file's hash, size and what Alhazen sniffed; each derived file's hash; for every page, which method was chosen and why, Alhazen's verdicts, OCR statistics; the exact tools (name, version, SHA-256 of the vendored file); the parameters; warnings (for example pages whose OCR was shaky); how to reproduce it, and what the text leaves out (images, drawings, fonts) |
+
+The text is made the same way every time: same PDF, same vendored tools, same parameters gives the same bytes (`recipeSha256` in the provenance covers the tools and parameters). Tesseract's SIMD builds can differ in the last digit of a score on different CPUs, so the plain build is pinned. Chrome and Node were checked to give identical text for text, scanned and mixed test PDFs. Because of that, a link to a passage in derived text can be opened by anyone with the PDF: the page asks for it, reads it again, and tells you whether the text matches the one the link was made from, byte for byte. If it does not (different tools or settings), it says so rather than showing passages at offsets that may be wrong. `createdAt` in the provenance is the one thing that varies.
+
+Before anything runs, each vendored file is hashed and compared with `vendor/MANIFEST.json`; a mismatch stops the read. `vendor/` (about 11 MB) holds unmodified copies of pdfjs-dist 6.5.438, tesseract.js 7.0.0, tesseract.js-core 7.0.0 and the English `best_int` language data; `node vendor/make-manifest.cjs` rebuilds the manifest. Limits: OCR can misread, and its confidence is the engine's own estimate; only words are kept (not images or drawings); scans are read at 3x scale, so a long scanned book takes minutes; cMaps, fonts and ICC profiles that pdf.js loads on demand are not hash-checked, and Tesseract fetches its core and language data itself after they were checked, so a server that swapped them in between could slip past.
 
 ## For developers: how a link is built
 
@@ -102,4 +115,11 @@ Searches go from the visitor's browser straight to the provider chosen (archive.
 node test/run.cjs
 ```
 
-Covers the span grammar, route parsing and serialisation, the UTF-8 decoder's byte offsets, encoding detection, layout choice, permanence rules, link rewriting, search options and the find-in-file scanner (checked against a naive search with chunk boundaries cutting through matches). It does not cover the DOM, which was checked by hand in a browser.
+Covers the span grammar, route parsing and serialisation, the UTF-8 decoder's byte offsets, encoding detection, layout choice, permanence rules, link rewriting, search options and the find-in-file scanner (checked against a naive search with chunk boundaries cutting through matches). It does not cover the DOM.
+
+```
+ARCHIVEO_DEPS=/path/to/node_modules node test/derive-e2e.mjs                       # the reading pipeline, with the real libraries
+PUPPETEER_DIR=/path/to/node_modules ARCHIVEO_DEPS=... node test/browser-e2e.cjs     # the page, in Chrome
+```
+
+`derive-e2e` needs `pdfjs-dist`, `tesseract.js`, `@tesseract.js-data/eng` and `@napi-rs/canvas` (not committed). It reads the generated PDFs in `test/fixtures` (rebuild with `python3 test/make-fixtures.py`, which needs reportlab and Pillow) and checks line offsets in bytes, tables, OCR, mixed pages, determinism, the provenance hashes, the zip, and error cases. `browser-e2e` needs `puppeteer-core` and Chrome: it uploads PDFs to the real page, checks the result is byte-identical to Node's, reopens a link and has the page verify it, and checks a tampered vendor file is refused. Both skip themselves if their dependencies are missing.

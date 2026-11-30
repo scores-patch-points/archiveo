@@ -18,6 +18,8 @@
 })();
 </script>
 <script src="vendor/alhazen.js"></script>
+<script src="derive.js"></script>
+<script src="derive-browser.js"></script>
 <style>
 /* Plain, conventional page furniture: system fonts, neutral grays, ordinary links and buttons.
    Our purple (#51489a on light, #b8b0e0 on dark, from the EO "Existence" cards on mikelacy.site) is the only accent;
@@ -236,6 +238,10 @@ mark,.mark{background:var(--tint);color:var(--strong);border-radius:2px}
 pre.data.reader{font:16px/1.65 var(--sans);padding:14px 0 22px}
 pre.data.reader.mono{font:13.5px/1.55 var(--mono)}
 .needfile{padding-top:6px}
+.prov{margin:6px 0 0;padding-left:18px;font-size:13px;overflow-wrap:anywhere}
+.pdfpanel{margin-top:12px}
+.derived details{margin-top:8px}
+.derived code{font-size:12px;overflow-wrap:anywhere}
 
 /* docs */
 details{border-top:1px solid var(--hair);padding:12px 0;margin:0}
@@ -363,7 +369,7 @@ const MAXC = 4;             // parallel requests
 const Q = new URLSearchParams(location.search);
 const EMBED = Q.get('embed') === '1' && window.parent !== window;
 const ACTION = (Q.get('action') || 'Use passages').slice(0, 30);
-const ROUTE_KEYS = ['u', 's', 'c', 'v', 'e', 'f', 'q', 'p', 'm'];
+const ROUTE_KEYS = ['u', 's', 'c', 'v', 'e', 'f', 'q', 'p', 'm', 'd'];
 const PROVIDER_IDS = ['ia', 'iafts', 'loc', 'wiki', 'gh'];
 let hostOrigin = null;
 try { if (Q.get('host')) hostOrigin = new URL(Q.get('host')).origin; } catch { /* ignore */ }
@@ -464,12 +470,12 @@ const encUrl = u => encodeURIComponent(u).replace(/%3A/gi, ':').replace(/%2F/gi,
 
 // A link that opens just this text, with `ctx` bytes around it so it reads in place.
 function spanLink(src, sp, ctx = 0) {
-  const name = src.name && /^local:/.test(src.url) ? `&n=${encodeURIComponent(src.name)}` : '';   // regex-ok: our own scheme
+  const name = (src.name && /^local:/.test(src.url) ? `&n=${encodeURIComponent(src.name)}` : '') + (src.from && /^local:/.test(src.url) ? `&d=${src.from}` : '');   // regex-ok: our own scheme
   return `${baseUrl()}#u=${encUrl(src.url)}${name}&s=${spanToken(sp)}${src.enc ? '&e=' + src.enc : ''}${ctx ? '&c=' + ctx : ''}`;
 }
 
 /* ---------- route <-> state ---------- */
-const newSource = url => ({ url, spans: [], name: '', needFile: false, enc: null, autoEnc: null, encWhy: '', encNote: '', encReady: false, error: null, needPicker: null, pickerKind: null, note: '', browse: { off: 0, sel: null } });
+const newSource = url => ({ url, spans: [], name: '', needFile: false, enc: null, autoEnc: null, encWhy: '', encNote: '', encReady: false, error: null, needPicker: null, pickerKind: null, note: '', from: null, browse: { off: 0, sel: null } });
 // How a source's bytes are read: an explicit e= in the link, else what the file declares or the bytes show, else UTF-8.
 const SINGLE_BYTE = ['windows-1250', 'windows-1251', 'windows-1253', 'windows-1254', 'windows-1255', 'windows-1256', 'windows-1257', 'windows-1258',
   'iso-8859-2', 'iso-8859-3', 'iso-8859-4', 'iso-8859-5', 'iso-8859-6', 'iso-8859-7', 'iso-8859-8', 'iso-8859-10', 'iso-8859-13', 'iso-8859-14', 'iso-8859-15', 'iso-8859-16', 'koi8-r', 'koi8-u', 'macintosh', 'ibm866'];
@@ -531,6 +537,7 @@ function parseRoute(raw) {
     else if (k === 'c') st.ctx = Math.min(65536, Math.max(0, parseInt(rawV, 10) || 0));
     else if (k === 'v') st.view = rawV === 'text' || rawV === 'hex' ? 'text' : 'doc';   // v=hex links from older versions open as plain text
     else if (k === 'e') { const v = encFromLabel(rawV); if (v) { if (cur) cur.enc = v; else st.enc = v; } }   // belongs to the u= before it
+    else if (k === 'd') { if (cur && /^[0-9a-f]{64}$/.test(rawV)) cur.from = rawV; }   // regex-ok: a sha-256; the PDF this text was read from
     else if (k === 'n') { if (cur) cur.name = safeDecode(rawV).slice(0, 200); }      // a file's name, for a local: source
     else if (k === 'q') sq = safeDecode(rawV).slice(0, 300);
     else if (k === 'p') spv = PROVIDER_IDS.includes(rawV) ? rawV : 'ia';
@@ -559,6 +566,7 @@ function toHash(st) {
   for (const s of st.sources) {
     parts.push('u=' + encUrl(s.url));
     if (s.name && /^local:/.test(s.url)) parts.push('n=' + encodeURIComponent(s.name));   // regex-ok: our own scheme
+    if (s.from && /^local:/.test(s.url)) parts.push('d=' + s.from);                        // regex-ok: our own scheme
     for (const sp of s.spans) parts.push('s=' + spanToken(sp));
     if (s.enc) parts.push('e=' + s.enc);                                        // only an explicit choice goes in the link
   }
@@ -577,6 +585,8 @@ function toHash(st) {
 const LOCAL = /^local:([0-9a-f]{64})$/;                                  // regex-ok: our own scheme
 const localFiles = new Map();                                             // id -> { name, bytes, type }
 const localNames = new Map();                                             // id -> file name (also learned from a link's n=)
+const derivedInfo = new Map();                                            // text sha -> { rawSha, rawName, out } for text read from a PDF in this browser
+const derivedFrom = new Map();                                            // text sha -> raw PDF sha, also learned from a link's d=
 const MAX_UPLOAD = 100e6;
 const localId = url => { const m = LOCAL.exec(String(url)); return m ? m[1] : null; };
 const IA_HOSTS = new Set(['archive.org', 'www.archive.org']);
@@ -586,6 +596,7 @@ function normalize(src) {
   if (lm) {                                                              // a file from this browser, named by its content hash
     src.url = 'local:' + lm[1];
     if (src.name) localNames.set(lm[1], src.name);
+    if (src.from) derivedFrom.set(lm[1], src.from); else if (derivedFrom.has(lm[1])) src.from = derivedFrom.get(lm[1]);
     src.needFile = !localFiles.has(lm[1]);
     return;
   }
@@ -1414,12 +1425,21 @@ async function addFiles(files) {
     } else { S.sources[at].name = f.name; normalize(S.sources[at]); }
     last = at;
   }
+  for (const id of seen) {                                                // a PDF a derived link was waiting for: read it again and check the text
+    const want = S.sources.findIndex(x => x.from === id && x.needFile);
+    if (want >= 0 && await rederive(want, id)) return;
+  }
   messages = tooBig.length ? [`${tooBig.join(', ')} is over ${fmtSize(MAX_UPLOAD)}, which is more than this page can hold.`] : [];
   if (waiting && !seen.includes(waiting)) messages.push('That is not the file the link names, so the passage cannot be shown. Its content hash is different.');
   if (last >= 0) go({ si: last, part: null }); else commit();
 }
 function needFileUI(src) {
   const id = localId(src.url), name = localNames.get(id);
+  if (src.from) return h('div', { class: 'needfile' },
+    h('div', { class: 'shead' }, h('h2', { text: name ? `Upload the PDF “${name.replace(/\.txt$/, '')}” to open this link` : 'Upload the PDF to open this link' }),
+      h('p', { text: 'This link points at words that were read out of a PDF (with OCR where the pages had no text). Upload the same PDF and the page reads it again here. It checks that the text comes out byte for byte the same, so the passage is exactly where the link says.' }),
+      h('p', { class: 'muted', text: 'The PDF’s SHA-256 is ' + src.from + '. Nothing is sent anywhere.' })),
+    h('div', { class: 'updrop' }, uploadButton('Choose the PDF'), h('span', { class: 'muted', text: 'or drop it anywhere on this page' })));
   return h('div', { class: 'needfile' },
     h('div', { class: 'shead' }, h('h2', { text: name ? `Upload “${name}” to open this link` : 'Upload the file to open this link' }),
       h('p', { text: 'This link points at words in a file that was on someone’s computer, so it opens once you have the same file. The file is read here in your browser and never sent anywhere.' })),
@@ -1845,7 +1865,10 @@ function browsePanel(src) {
     if (size) jump.value = String(Math.round(1000 * base / size));
     next.disabled = size != null ? B.off + READ_PAGE >= size : raw.length <= READ_PAGE;
     prev.disabled = B.off === 0;
-    if (looksBinary(bytes)) { view.append(h('div', { class: 'note' }, 'This is not text (it looks like a picture, a PDF or another kind of file), so there are no words to highlight.')); return; }
+    if (B.off === 0 && ArchiveoDerive.hasPdfHeader(bytes)) { view.append(pdfPanel(src)); return; }     // a PDF can look like text (uncompressed ones do)
+    if (looksBinary(bytes)) {
+      view.append(h('div', { class: 'note' }, 'This is not text (it looks like a picture, a PDF or another kind of file), so there are no words to highlight.')); return;
+    }
     const ms = marks(base, bytes.length);
     const dec = decodeText(bytes, encOf(src));
     a0 = base; curOffs = dec.offs; curText = dec.text;
@@ -1931,11 +1954,111 @@ function pickerUI(src) {
   return box;
 }
 
+/* ---------- PDFs: read them, with OCR where the pages need it, and keep the result beside the raw file ---------- */
+// The raw PDF is never changed. Reading it makes three more files (the text, a map of where each line sits on its page, and the provenance),
+// and the text is a source of its own, addressed by its hash, so a passage link into it is byte-exact like any other.
+async function rawPdfBytes(src) {
+  const id = localId(src.url);
+  if (id) { const f = localFiles.get(id); if (!f) throw new Error('That file has not been uploaded in this browser yet.'); return { bytes: f.bytes, type: f.type }; }
+  const res = await doFetch(src.url, {});
+  if (!res.ok) throw new Error(`The server answered HTTP ${res.status}.`);
+  const cl = Number(res.headers.get('content-length') || 0);
+  if (cl > MAX_UPLOAD) throw new Error(`This PDF is ${fmtSize(cl)}, which is more than this page reads (${fmtSize(MAX_UPLOAD)}).`);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  if (bytes.length > MAX_UPLOAD) throw new Error(`This PDF is more than this page reads (${fmtSize(MAX_UPLOAD)}).`);
+  return { bytes, type: res.headers.get('content-type') || '' };
+}
+function registerDerived(out, rawName) {
+  const text = out.files.find(f => f.role === 'text'), id = out.textSha256;
+  localFiles.set(id, { name: text.name, bytes: text.bytes, type: 'text/plain' }); localNames.set(id, text.name); dropCache('local:' + id);
+  derivedFrom.set(id, out.rawSha256);
+  derivedInfo.set(id, { rawSha: out.rawSha256, rawName, out });
+  return id;
+}
+function openDerived(id, rawSha, name) {
+  const url = 'local:' + id;
+  let at = S.sources.findIndex(x => x.url === url);
+  if (at < 0) {
+    if (S.sources.length >= 50) { messages = ['The list is full (50 sources), so the text was not added.']; commit(); return; }
+    const s = newSource(url); s.name = name; s.from = rawSha; normalize(s); S.sources.push(s); at = S.sources.length - 1;
+  } else { S.sources[at].from = rawSha; normalize(S.sources[at]); }
+  messages = [];
+  go({ si: at, part: null });
+}
+async function rederive(si, pdfId) {          // a PDF arrived that a link to its text was waiting for
+  const src = S.sources[si], f = localFiles.get(pdfId), want = localId(src.url);
+  try {
+    const out = await ArchiveoBrowser.readPdf(f.bytes, { name: f.name, contentType: f.type });
+    registerDerived(out, f.name);
+    if (out.textSha256 !== want) {
+      messages = [`Read ${f.name}, but the text is not the text this link was made from (its hash is ${out.textSha256.slice(0, 12)}…, the link names ${want.slice(0, 12)}…). That can happen when the link was made with different tools or settings, so its passages may sit in different places. The text just read is open below; the link’s passages were not applied to it.`];
+      openDerived(out.textSha256, out.rawSha256, out.files.find(x => x.role === 'text').name);
+      return true;
+    }
+    messages = [`Read ${f.name} again. The text matches the link byte for byte.`];
+    src.needFile = false; normalize(src); go({ si, part: null });
+    return true;
+  } catch (err) { messages = [`Could not read that PDF: ${err.message || err}`]; commit(); return true; }
+}
+function pdfPanel(src) {
+  const name = srcName(src.url);
+  const go_ = h('button', { type: 'button', class: 'primary', text: 'Read this PDF' });
+  const stop = h('button', { type: 'button', text: 'Cancel', hidden: true });
+  const status = h('div', { class: 'muted', 'aria-live': 'polite' });
+  const bar = h('progress', { hidden: true, max: 1, value: 0, style: 'width:100%;max-width:420px' });
+  const dl = h('div', { class: 'actions', style: 'margin-top:8px' });
+  const box = h('div', { class: 'note pdfpanel' },
+    h('strong', { text: 'This is a PDF. ' }),
+    'Reading it gives you its words as plain text you can highlight and link to by byte, with the page and position of every line. Pages that have no text layer are read by OCR. ',
+    'The raw PDF stays exactly as it is, and the new files say how each was made and carry the hash of the PDF they came from. It all happens in this browser.',
+    h('div', { class: 'actions', style: 'margin-top:8px' }, go_, stop), bar, status, dl);
+  dl.append(h('button', { type: 'button', text: 'Download the raw PDF', onclick: async () => { try { saveBytes((await rawPdfBytes(src)).bytes, name); } catch (e) { status.textContent = explain(e).msg; } } }));
+  let ctl = null;
+  stop.onclick = () => { if (ctl) ctl.abort(); };
+  go_.onclick = async () => {
+    go_.disabled = true; stop.hidden = false; bar.hidden = false; bar.removeAttribute('value'); status.textContent = 'Loading the PDF…'; ctl = new AbortController();
+    try {
+      const { bytes, type } = await rawPdfBytes(src);
+      const out = await ArchiveoBrowser.readPdf(bytes, {
+        name, url: localId(src.url) ? null : src.url, contentType: type, signal: ctl.signal,
+        onStatus: t => { status.textContent = t; },
+        onProgress: p => { status.textContent = p.message || ''; if (p.pages && p.page) { bar.max = p.pages; bar.value = p.page - (p.phase === 'ocr' ? 0.5 : 1); } },
+      });
+      const id = registerDerived(out, name);
+      openDerived(id, out.rawSha256, out.files.find(f => f.role === 'text').name);
+    } catch (err) {
+      const msg = err && err.name === 'AbortError' ? 'Stopped.' : err && err.code === 'password' ? 'This PDF is password protected, so it cannot be read.' : err && err.code === 'invalid' ? 'This PDF is damaged or not a PDF that can be read.' : (err && err.message) || String(err);
+      status.textContent = msg; go_.disabled = false;
+    } finally { stop.hidden = true; bar.hidden = true; }
+  };
+  return box;
+}
+function derivedBanner(src) {
+  const id = localId(src.url), d = id && derivedInfo.get(id);
+  if (!d) return src.from ? h('div', { class: 'note', style: 'margin-top:14px', text: `This text was read from a PDF whose SHA-256 is ${src.from}. Passages here are byte offsets into the text file, which is rebuilt from that PDF the same way every time.` }) : null;
+  const o = d.out, m = o.summary, files = o.files, p = o.provenance;
+  const bits = [`${m.pages} page${m.pages === 1 ? '' : 's'}: ${m.fromTextLayer} from the PDF’s own text`, m.fromOcr ? `${m.fromOcr} by OCR (mean word confidence ${Math.round(m.ocrMeanWordConfidence)} of 100)` : null, m.withoutText ? `${m.withoutText} with no text found` : null,
+    m.tablePages.length ? `table${m.tablePages.length === 1 ? '' : 's'} on page${m.tablePages.length === 1 ? '' : 's'} ${m.tablePages.join(', ')}` : null].filter(Boolean);
+  const save = f => h('button', { type: 'button', text: { raw: 'Raw PDF', text: 'Text', linemap: 'Line map', provenance: 'Provenance' }[f.role], title: `${f.name} · ${fmtSize(f.bytes.length)} · sha-256 ${f.sha256}`, onclick: () => saveBytes(f.bytes, f.name) });
+  const zip = h('button', { type: 'button', text: 'All four (zip)', onclick: () => saveBytes(ArchiveoDerive.zipStore(files.map(f => ({ name: f.name, bytes: f.bytes }))), `${d.rawName.replace(/\.pdf$/i, '')} (read).zip`) });
+  const list = h('ul', { class: 'prov' });
+  for (const f of files) list.append(h('li', {}, h('strong', { text: f.role + ' ' }), `${f.name} · ${fmtSize(f.bytes.length)} · `, h('code', { text: f.sha256 })));
+  const tools = h('ul', { class: 'prov' }); for (const t of p.method.tools) tools.append(h('li', { text: `${t.name} ${t.version}${t.file ? ' · ' + t.file : ''} · ${String(t.sha256).slice(0, 12)}…` }));
+  return h('div', { class: 'note derived', style: 'margin-top:14px' },
+    h('strong', { text: 'Read from a PDF. ' }), bits.join('; ') + '. ',
+    h('div', { class: 'actions', style: 'margin-top:8px' }, save(files[0]), save(files[1]), save(files[2]), save(files[3]), zip),
+    p.warnings.length ? h('ul', { class: 'prov' }, ...p.warnings.slice(0, 8).map(w => h('li', { text: w })), p.warnings.length > 8 ? h('li', { text: `and ${p.warnings.length - 8} more in the provenance file` }) : null) : null,
+    h('details', {}, h('summary', { text: 'Provenance' }),
+      h('p', { text: p.statement }), list, h('p', { text: 'Tools, each checked against vendor/MANIFEST.json before it ran:' }), tools,
+      h('p', {}, 'Recipe hash ', h('code', { text: p.method.recipeSha256 }), '. ', p.reproduce)));
+}
+
 function stageSource(inner) {
   const src = S.sources[S.focus.si], si = S.focus.si;
   if (src.note) inner.append(h('div', { class: 'note', style: 'margin-top:14px', text: src.note }));
   if (src.error) { inner.append(h('div', { class: 'shead' }, h('h2', { text: 'Can’t load this' })), h('div', { class: 'err', text: src.error })); return; }
   if (src.needFile) { inner.append(needFileUI(src)); return; }
+  { const db = derivedBanner(src); if (db) inner.append(db); }
   if (src.needPicker) {
     inner.append(h('div', { class: 'shead' }, h('h2', { text: src.needPicker }), h('p', { text: src.pickerKind === 'gh' ? 'A GitHub repository. Pick a file; it opens pinned to the commit you see here.' : 'An archive.org item. Pick the file to read passages from.' })), pickerUI(src));
     return;

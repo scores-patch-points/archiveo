@@ -218,3 +218,14 @@ assert.strictEqual(reopened.sources[0].name, 'a b.txt'); assert.strictEqual(reop
 const reopened2 = parseRoute('#' + spanLink(sl, { kind: 'range', start: 843, end: 860, label: '' }, 160).split('#')[1]);
 assert.strictEqual(reopened2.sources[0].url, 'https://archive.org/download/x/y.txt'); assert.strictEqual(reopened2.sources[0].spans[0].end, 860); assert.strictEqual(reopened2.sources[0].enc, 'latin1');
 console.log('all pure-function tests passed');
+
+// a text read from a PDF names the PDF it came from (d=), only for local: sources and only as a sha-256
+{
+  const t = 'a'.repeat(64), r = 'b'.repeat(64);
+  const st = parseRoute(`#u=local:${t}&n=x.pdf.txt&d=${r}&s=0-9`);
+  assert.strictEqual(st.sources[0].from, r);
+  st.focus = { si: 0, part: null };
+  assert.strictEqual(toHash(st), `u=local:${t}&n=x.pdf.txt&d=${r}&s=0-9`);
+  assert.strictEqual(parseRoute(`#u=local:${t}&d=zz`).sources[0].from, null);
+  assert.strictEqual(parseRoute(`#u=https://a.test/f&d=${r}`).sources[0].from, r);   // parsed, but toHash only writes it for local: sources
+}
