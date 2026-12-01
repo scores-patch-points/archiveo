@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OHS audit: the figures and the auditor's words</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mute:#666;--acc:#6b21a8;--rule:#b91c1c;--line:#ddd}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mute:#999;--acc:#c4a1f0;--rule:#ef6a6a;--line:#333}}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,sans-serif;margin:0}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 16px 4rem}
+h1{font-size:1.7rem;line-height:1.2}h2{font-size:1.25rem;margin-top:2.2rem}
+a{color:var(--acc)}small,.mute{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+blockquote{margin:1rem 0;padding:.1rem 0 .1rem 1rem;border-left:3px solid var(--rule)}
+blockquote p{margin:.3rem 0}blockquote pre{white-space:pre;overflow-x:auto;font:13px/1.35 ui-monospace,monospace;margin:.4rem 0}
+cite{display:block;font-style:normal;color:var(--mute);font-size:.9rem}
+#status{padding:.6rem .8rem;border:1px solid var(--line);margin:1rem 0}
+#status.bad{border-color:var(--rule);color:var(--rule)}
+</style></head><body><main>
+<h1>The figures, and what the auditor said about each activity</h1>
+<p>Every quotation on this page is read, when you open it, straight out of the Metro Internal Audit report text kept on archive.org, by byte position. None of it is typed here. Each quote links to <a href="../">archiveo</a>, which opens the same bytes highlighted.</p>
+<div id="status">Reading the report from archive.org…</div>
+<div id="out" hidden></div>
+<p class="mute"><small>Source: Metro Nashville Internal Audit, <i>Audit of Office of Homeless Services Financial Processes</i>, released December 1, 2026. <a href="https://archive.org/details/nashville-ohs-financial-processes-audit-2026-12-01">The PDF and text on archive.org</a>. The Netspend figure is from the separate investigation (CASE2025-001), whose text is not yet on archive.org, so none of its words are quoted here; read it alongside, including its conclusion on intent (p. 10). Do not add the figures together: CORT and Wayfair, for example, appear in more than one table.</small></p>
+</main>
+<script>
+const ITEM='nashville-ohs-financial-processes-audit-2026-12-01', FILE='audit-financial-processes.txt';
+const SRC='https://archive.org/download/'+ITEM+'/'+FILE;
+const SHA='725f0d3be6c069d86e3c03bc16cc26171ddfbe670814429b47857589bf687a69', LEN=74792;
+const DATA={"rows": [["$3,291,744.30", "293 invoices without a purchase order", [[19087, 19210], [19577, 21015]]], ["$2,121,254.11", "14 contract and accounting issues", [[17236, 17785]]], ["$1,609,482.52", "Five vendors paid without a contract, outside procurement", [[10521, 11004]]], ["$197,117.47", "Estimated savings missed on furniture", [[11920, 12120]]], ["$6,250", "11 duplicate payments", [[27583, 27944]]], ["$2,372.05", "Netspend card money submitted for reimbursement; no receipts for the purchases", []]], "sections": [{"title": "$3,291,744.30 paid without a purchase order", "note": "Rated High by the auditor (Observation B).", "items": [[18657, 18749], [18938, 19085], [19087, 19210], [19212, 19331], [21112, 21418]]}, {"title": "$2,121,254.11 in contract and accounting issues", "note": "Rated High (Observation B).", "items": [[8234, 8357], [16723, 16890], [18295, 18412], [18064, 18161], [18423, 18655]]}, {"title": "$1,609,482.52 paid to five vendors without a contract", "note": "Rated High (Observation A).", "items": [[9912, 10018], [10191, 10318], [11059, 11152], [12775, 12903], [12905, 13139], [13141, 13319]]}, {"title": "$197,117.47 in estimated furniture savings missed", "note": "Part of Observation A (High).", "items": [[11672, 11828], [11920, 12120], [12122, 12208]]}, {"title": "$6,250 in duplicate payments", "note": "Rated High (Observation C, rent invoices).", "items": [[24059, 24323], [27099, 27163], [27582, 27944], [27968, 28399], [28401, 28596]]}, {"title": "$2,372.05 on the Netspend card", "note": "From the investigation, which assigns no risk rating.", "items": []}, {"title": "Across all of it", "note": "The auditor’s overall answers.", "items": [[1680, 1847], [1849, 2001]]}, {"title": "What OHS and the investigation said back", "note": "", "items": [[15227, 15461]]}]};
+const ARCH='../';
+const link=(a,b,l)=>ARCH+'#u='+SRC+'&s='+a+'-'+b+':'+encodeURIComponent(l);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+function page(bytes,pos){let p=1;for(let i=0;i<pos;i++)if(bytes[i]===12)p++;return p}
+function pg(a,b,bytes){const x=page(bytes,a),y=page(bytes,b);return x===y?'p. '+x:'pp. '+x+'–'+y}
+(async()=>{
+ const st=document.getElementById('status');
+ try{
+  const r=await fetch(SRC);if(!r.ok)throw new Error('archive.org answered '+r.status);
+  const buf=await r.arrayBuffer(), bytes=new Uint8Array(buf);
+  if(buf.byteLength!==LEN||hex(await crypto.subtle.digest('SHA-256',buf))!==SHA)
+    throw new Error('the file on archive.org is not the one these positions were made for, so no quotes are shown');
+  const dec=new TextDecoder('utf-8',{fatal:true});
+  const quote=(a,b)=>{const t=dec.decode(bytes.slice(a,b+1));const lab='Audit '+pg(a,b,bytes);
+    const multi=t.split('\n').some(l=>/\S\s{3,}\S/.test(l));
+    const body=multi?'<pre>'+esc(t.trim())+'</pre>':'<p>'+esc(t.replace(/\s*\n\s*/g,' ').trim())+'</p>';
+    return '<blockquote>'+body+'<cite>— '+lab.replace('Audit','Audit,')+' · <a href="'+link(a,b,lab)+'">open in archiveo</a></cite></blockquote>'};
+  let h='<table><tr><th>Amount</th><th>What the report says happened</th><th>Where</th></tr>';
+  for(const [amt,what,sp] of DATA.rows)
+    h+='<tr><td class="n">'+esc(amt)+'</td><td>'+esc(what)+'</td><td>'+(sp.length?sp.map(([a,b],i)=>'<a href="'+link(a,b,'Audit '+pg(a,b,bytes))+'">'+(i?'table':'Audit '+pg(a,b,bytes))+'</a>').join(' · '):'<span class="mute">Investigation p. 9 (text not yet on archive.org)</span>')+'</td></tr>';
+  h+='</table>';
+  for(const s of DATA.sections){
+    h+='<h2>'+esc(s.title)+'</h2>'+(s.note?'<p class="mute">'+esc(s.note)+'</p>':'');
+    h+=s.items.length?s.items.map(([a,b])=>quote(a,b)).join(''):'<p class="mute">Quoted from the investigation, whose text is not yet on archive.org; nothing is shown here until it can be read from there.</p>';
+  }
+  const o=document.getElementById('out');o.innerHTML=h;o.hidden=false;
+  st.textContent='Read '+buf.byteLength.toLocaleString()+' bytes from archive.org; SHA-256 matches the file these positions were made for.';
+ }catch(e){st.className='bad';st.textContent='No quotes shown: '+e.message+'. They appear only when read from the archive.org copy.'}
+})();
+</script></body></html>
