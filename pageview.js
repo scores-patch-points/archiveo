@@ -24,8 +24,11 @@
     const crumb = el('nav', { class: 'pvcrumb', 'aria-label': 'Where you are' });
     const info = el('span', { class: 'pvinfo' });
     const prev = el('button', { type: 'button', text: '← Previous' }), next = el('button', { type: 'button', text: 'Next →' });
+    let zoomPct = 100; const zOut = el('button', { type: 'button', text: 'Zoom out', title: 'Smaller pages, more of them in view' }), zIn = el('button', { type: 'button', text: 'Zoom in', title: 'Larger pages' });
+    const applyZoom = () => { scroll.style.setProperty('--pvw', 'min(' + Math.round(9 * zoomPct) + 'px,100%)'); zOut.disabled = zoomPct <= 40; zIn.disabled = zoomPct >= 160; };
+    zOut.onclick = () => { zoomPct = Math.max(40, zoomPct - 20); applyZoom(); }; zIn.onclick = () => { zoomPct = Math.min(160, zoomPct + 20); applyZoom(); };
     const back = el('button', { type: 'button', class: 'primary', text: 'Back to the text', onclick: () => { close(); opts.onClose && opts.onClose(); } });
-    const top = el('div', { class: 'pvtop' }, el('div', { class: 'pvrow' }, el('strong', { text: 'archiveo' }), crumb), el('div', { class: 'pvrow' }, back, prev, next, info,
+    const top = el('div', { class: 'pvtop' }, el('div', { class: 'pvrow' }, el('strong', { text: 'archiveo' }), crumb), el('div', { class: 'pvrow' }, back, prev, next, zOut, zIn, info,
       reg.pdf ? el('a', { href: reg.pdf, target: '_blank', rel: 'noopener', text: /archive\.org/.test(reg.pdf) ? 'The PDF on archive.org' : 'The PDF' }) : ''));
     const scroll = el('div', { class: 'pvscroll' }); const boxes = [];
     map.pages.forEach((p, i) => {
@@ -45,7 +48,7 @@
     }
     prev.onclick = () => { focus--; paint(); }; next.onclick = () => { focus++; paint(); };
     root_ = el('div', { class: 'pvroot', role: 'dialog', 'aria-label': 'The PDF pages' }, top, scroll);
-    document.body.append(root_); document.body.style.overflow = 'hidden'; paint();
+    document.body.append(root_); document.body.style.overflow = 'hidden'; applyZoom(); paint();
   }
   root.ArchiveoPageView = { companion, open, close, isOpen: () => !!root_ };
 })(self);
