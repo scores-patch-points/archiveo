@@ -26,7 +26,7 @@
     const prev = el('button', { type: 'button', text: '← Previous' }), next = el('button', { type: 'button', text: 'Next →' });
     const back = el('button', { type: 'button', class: 'primary', text: 'Back to the text', onclick: () => { close(); opts.onClose && opts.onClose(); } });
     const top = el('div', { class: 'pvtop' }, el('div', { class: 'pvrow' }, el('strong', { text: 'archiveo' }), crumb), el('div', { class: 'pvrow' }, back, prev, next, info,
-      reg.pdf ? el('a', { href: reg.pdf, target: '_blank', rel: 'noopener', text: 'The PDF on archive.org' }) : ''));
+      reg.pdf ? el('a', { href: reg.pdf, target: '_blank', rel: 'noopener', text: /archive\.org/.test(reg.pdf) ? 'The PDF on archive.org' : 'The PDF' }) : ''));
     const scroll = el('div', { class: 'pvscroll' }); const boxes = [];
     map.pages.forEach((p, i) => {
       const box = el('div', { class: 'pvpage', style: `aspect-ratio:${p.w}/${p.h}` }, el('img', { src: base + reg.pics + p.img, loading: 'lazy', alt: 'Page ' + (i + 1) }), el('span', { class: 'pvnum', text: String(i + 1) }));
