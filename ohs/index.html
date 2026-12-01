@@ -21,50 +21,53 @@ nav.crumbs{font-size:.9rem;color:var(--mute);margin-bottom:.8rem}nav.crumbs a{te
 <p>Every quotation on this page is read, when you open it, straight out of the Metro Internal Audit report text kept on archive.org, by byte position. None of it is typed here. Each quote opens in <a href="../">archiveo</a>, on the page of the PDF it comes from with the words highlighted, or as the text.</p>
 <div id="status">Reading the report from archive.org…</div>
 <div id="out" hidden></div>
-<p class="mute"><small>Source: Metro Nashville Internal Audit, <i>Audit of Office of Homeless Services Financial Processes</i>, released December 1, 2026. <a href="https://archive.org/details/nashville-ohs-financial-processes-audit-2026-12-01">The PDF and text on archive.org</a>; <a href="OHS-Financial-Processes-Audit-2026-12-01.pdf">a copy of the PDF kept here</a>. The Netspend figure is from the separate investigation (CASE2025-001), whose text is not yet on archive.org, so none of its words are quoted here; read it alongside, including its conclusion on intent (p. 10). Do not add the figures together: CORT and Wayfair, for example, appear in more than one table.</small></p>
+<p class="mute"><small>Source: Metro Nashville Internal Audit, <i>Audit of Office of Homeless Services Financial Processes</i>, released December 1, 2026. <a href="https://archive.org/details/nashville-ohs-financial-processes-audit-2026-12-01">The PDF and text on archive.org</a>; copies of both PDFs kept here: <a href="OHS-Financial-Processes-Audit-2026-12-01.pdf">audit</a>, <a href="OHS-ARPA-Investigation-Report-CASE2025-001-2026-12-01.pdf">investigation</a>. The Netspend lines are from the separate investigation (CASE2025-001), kept here in the same way; its own conclusion on intent (p. 10) is quoted at the end. Do not add the figures together: CORT and Wayfair, for example, appear in more than one table.</small></p>
 </main>
 <script>
-const ITEM='nashville-ohs-financial-processes-audit-2026-12-01', FILE='audit-financial-processes.txt';
-const IA='https://archive.org/download/'+ITEM+'/'+FILE, HOSTED='https://raw.githubusercontent.com/scores-patch-points/archiveo/f5e5f6996c07c32d6ad7956fc09717ae2ded6517/ohs/'+FILE;   // pinned to a git commit, and raw.githubusercontent.com answers range requests
-let SRC=HOSTED;   // the copy kept beside this page until archive.org serves its own; links move to archive.org the moment it does
-const SHA='725f0d3be6c069d86e3c03bc16cc26171ddfbe670814429b47857589bf687a69', LEN=74792;
-const DATA={"rows": [["$3,291,744.30", "293 invoices without a purchase order", [[19087, 19210], [19577, 21015]]], ["$2,121,254.11", "14 contract and accounting issues", [[17236, 17785]]], ["$1,609,482.52", "Five vendors paid without a contract, outside procurement", [[10521, 11004]]], ["$197,117.47", "Estimated savings missed on furniture", [[11920, 12120]]], ["$6,250", "11 duplicate payments", [[27583, 27944]]], ["$2,372.05", "Netspend card money submitted for reimbursement; no receipts for the purchases", []]], "sections": [{"title": "$3,291,744.30 paid without a purchase order", "note": "Rated High by the auditor (Observation B).", "items": [[18657, 18749], [18938, 19085], [19087, 19210], [19212, 19331], [21112, 21418]]}, {"title": "$2,121,254.11 in contract and accounting issues", "note": "Rated High (Observation B).", "items": [[8234, 8357], [16723, 16890], [18295, 18412], [18064, 18161], [18423, 18655]]}, {"title": "$1,609,482.52 paid to five vendors without a contract", "note": "Rated High (Observation A).", "items": [[9912, 10018], [10191, 10318], [11059, 11152], [12775, 12903], [12905, 13139], [13141, 13319]]}, {"title": "$197,117.47 in estimated furniture savings missed", "note": "Part of Observation A (High).", "items": [[11672, 11828], [11920, 12120], [12122, 12208]]}, {"title": "$6,250 in duplicate payments", "note": "Rated High (Observation C, rent invoices).", "items": [[24059, 24323], [27099, 27163], [27582, 27944], [27968, 28399], [28401, 28596]]}, {"title": "$2,372.05 on the Netspend card", "note": "From the investigation, which assigns no risk rating.", "items": []}, {"title": "Across all of it", "note": "The auditor’s overall answers.", "items": [[1680, 1847], [1849, 2001]]}, {"title": "What OHS and the investigation said back", "note": "", "items": [[15227, 15461]]}]};
+const ITEM='nashville-ohs-financial-processes-audit-2026-12-01';
+const RAW='https://raw.githubusercontent.com/scores-patch-points/archiveo/a1018e6391a9ac45e1e11719acb2cf1190e85b36/ohs/';   // pinned to a git commit; raw.githubusercontent.com answers range requests
+const DOCS={
+ A:{file:'audit-financial-processes.txt',sha:'725f0d3be6c069d86e3c03bc16cc26171ddfbe670814429b47857589bf687a69',len:74792,name:'Audit',ia:'https://archive.org/download/'+ITEM+'/audit-financial-processes.txt'},
+ I:{file:'investigation-CASE2025-001.txt',sha:'d8443e6082996d65c114512a5d05252a25ad388fba7498de4e62d59602592c37',len:24546,name:'Investigation',ia:null}};
+const DATA={"rows": [["$3,291,744.30", "293 invoices without a purchase order", [[19087, 19210, "A"], [19577, 21015, "A"]]], ["$2,121,254.11", "14 contract and accounting issues", [[17236, 17785, "A"]]], ["$1,609,482.52", "Five vendors paid without a contract, outside procurement", [[10521, 11004, "A"]]], ["$197,117.47", "Estimated savings missed on furniture", [[11920, 12120, "A"]]], ["$6,250", "11 duplicate payments", [[27583, 27944, "A"]]], ["$2,372.05", "Netspend card money submitted for reimbursement; no receipts for the purchases", [[21238, 21420, "I"]]]], "sections": [{"title": "$3,291,744.30 paid without a purchase order", "note": "Rated High by the auditor (Observation B).", "items": [[18657, 18749, "A"], [18938, 19085, "A"], [19087, 19210, "A"], [19212, 19331, "A"], [21112, 21418, "A"]]}, {"title": "$2,121,254.11 in contract and accounting issues", "note": "Rated High (Observation B).", "items": [[8234, 8357, "A"], [16723, 16890, "A"], [18295, 18412, "A"], [18064, 18161, "A"], [18423, 18655, "A"]]}, {"title": "$1,609,482.52 paid to five vendors without a contract", "note": "Rated High (Observation A).", "items": [[9912, 10018, "A"], [10191, 10318, "A"], [11059, 11152, "A"], [12775, 12903, "A"], [12905, 13139, "A"], [13141, 13319, "A"]]}, {"title": "$197,117.47 in estimated furniture savings missed", "note": "Part of Observation A (High).", "items": [[11672, 11828, "A"], [11920, 12120, "A"], [12122, 12208, "A"]]}, {"title": "$6,250 in duplicate payments", "note": "Rated High (Observation C, rent invoices).", "items": [[24059, 24323, "A"], [27099, 27163, "A"], [27582, 27944, "A"], [27968, 28399, "A"], [28401, 28596, "A"]]}, {"title": "$2,372.05 on the Netspend card", "note": "From the investigation, which assigns no risk rating.", "items": [[21238, 21420, "I"], [21494, 21669, "I"], [21683, 21798, "I"], [21812, 21949, "I"]]}, {"title": "Across all of it", "note": "The auditor’s overall answers.", "items": [[1680, 1847, "A"], [1849, 2001, "A"]]}, {"title": "What OHS and the investigation said back", "note": "", "items": [[15227, 15461, "A"], [22781, 23234, "I"]]}]};
 const ARCH='../';
-// One link carries every quoted passage, so archiveo opens on the clicked one with all of them listed in its left panel.
-let ALL=[];
-const link=(a,b,v)=>{const i=ALL.findIndex(x=>x[0]==a&&x[1]==b);return ARCH+'#u='+SRC+ALL.map(x=>'&s='+x[0]+'-'+x[1]+':'+encodeURIComponent(x[2])).join('')+'&f=1.'+(i+1)+(v?'&v=pdf':'')};
-async function verified(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error(url+' answered '+r.status);const buf=await r.arrayBuffer();if(buf.byteLength!==LEN||hex(await crypto.subtle.digest('SHA-256',buf))!==SHA)throw new Error('the file at '+url+' is not the one these positions were made for');return buf}
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-function page(bytes,pos){let p=1;for(let i=0;i<pos;i++)if(bytes[i]===12)p++;return p}
-function pg(a,b,bytes){const x=page(bytes,a),y=page(bytes,b);return x===y?'p. '+x:'pp. '+x+'–'+y}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const page=(bytes,pos)=>{let p=1;for(let i=0;i<pos;i++)if(bytes[i]===12)p++;return p};
+const pg=(a,b,bytes)=>{const x=page(bytes,a),y=page(bytes,b);return x===y?'p. '+x:'pp. '+x+'–'+y};
+async function verified(url,d){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error(url+' answered '+r.status);const buf=await r.arrayBuffer();if(buf.byteLength!==d.len||hex(await crypto.subtle.digest('SHA-256',buf))!==d.sha)throw new Error('the file at '+url+' is not the one these positions were made for');return buf}
+// One link per report carries every quoted passage from it, so archiveo opens on the clicked one with all of them in its left panel.
+const link=(k,a,b,v)=>{const d=DOCS[k],i=d.all.findIndex(x=>x[0]==a&&x[1]==b);return ARCH+'#u='+d.src+d.all.map(x=>'&s='+x[0]+'-'+x[1]+':'+encodeURIComponent(x[2])).join('')+'&f=1.'+(i+1)+(v?'&v=pdf':'')};
 (async()=>{
- const st=document.getElementById('status');
+ const st=document.getElementById('status'), dec=new TextDecoder('utf-8',{fatal:true}), d8=new TextDecoder();
  try{
-  let buf,from='archive.org';
-  try{buf=await verified(IA);SRC=IA}catch(e){from='the copy beside this page (archive.org does not serve the text yet)';buf=await verified(HOSTED)}
-  const bytes=new Uint8Array(buf);
-  {const seen=new Map(),add=(a,b,t)=>{const k=a+'-'+b;if(!seen.has(k))seen.set(k,[a,b,t])};
-   for(const r of DATA.rows)for(const [a,b] of r[2])add(a,b,r[0]+' · '+r[1]);
-   for(const sec of DATA.sections)for(const [a,b] of sec.items)add(a,b,sec.title);
-   const d8=new TextDecoder();ALL=[...seen.values()].sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(([a,b])=>[a,b,'Audit '+pg(a,b,bytes)+' · '+d8.decode(bytes.slice(a,Math.min(b+1,a+90))).replace(/\s+/g,' ').trim().slice(0,48)])}
-  const dec=new TextDecoder('utf-8',{fatal:true});
-  let curSec='';const quote=(a,b)=>{const t=dec.decode(bytes.slice(a,b+1));const lab='Audit '+pg(a,b,bytes);
-    const multi=t.split('\n').some(l=>/\S\s{3,}\S/.test(l));
-    const body=multi?'<pre>'+esc(t.trim())+'</pre>':'<p>'+esc(t.replace(/\s*\n\s*/g,' ').trim())+'</p>';
-    return '<blockquote>'+body+'<cite><span class="trail">'+esc(curSec)+' › Audit report › '+pg(a,b,bytes)+'</span>— '+lab.replace('Audit','Audit,')+' · <a data-a="'+a+'" data-b="'+b+'" data-v="1" href="'+link(a,b,1)+'">see it in the PDF</a> · <a data-a="'+a+'" data-b="'+b+'" href="'+link(a,b)+'">read the text</a></cite></blockquote>'};
+  const notes=[];
+  for(const k in DOCS){const d=DOCS[k];d.raw=RAW+d.file;let buf;
+   if(d.ia){try{buf=await verified(d.ia,d);d.src=d.ia}catch(e){}}
+   if(!buf){buf=await verified(d.raw,d);d.src=d.raw;notes.push(d.name+' from the copy beside this page'+(d.ia?' (archive.org does not serve the text yet)':''))}
+   d.bytes=new Uint8Array(buf);
+   const seen=new Map(),add=(a,b)=>{seen.set(a+'-'+b,[a,b])};
+   for(const r of DATA.rows)for(const [a,b,kk] of r[2])if(kk===k)add(a,b);
+   for(const s of DATA.sections)for(const [a,b,kk] of s.items)if(kk===k)add(a,b);
+   d.all=[...seen.values()].sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(([a,b])=>[a,b,d.name+' '+pg(a,b,d.bytes)+' · '+d8.decode(d.bytes.slice(a,Math.min(b+1,a+90))).replace(/\s+/g,' ').trim().slice(0,48)]);
+  }
+  let curSec='';
+  const quote=(a,b,k)=>{const d=DOCS[k],t=dec.decode(d.bytes.slice(a,b+1)),w=pg(a,b,d.bytes);
+   const multi=t.split('\n').some(l=>/\S\s{3,}\S/.test(l));
+   const body=multi?'<pre>'+esc(t.trim())+'</pre>':'<p>'+esc(t.replace(/\s*\n\s*/g,' ').trim())+'</p>';
+   return '<blockquote>'+body+'<cite><span class="trail">'+esc(curSec)+' › '+d.name+' report › '+w+'</span>— '+d.name+', '+w+' · <a data-k="'+k+'" data-a="'+a+'" data-b="'+b+'" data-v="1" href="'+link(k,a,b,1)+'">see it in the PDF</a> · <a data-k="'+k+'" data-a="'+a+'" data-b="'+b+'" href="'+link(k,a,b)+'">read the text</a></cite></blockquote>'};
   let h='<table><tr><th>Amount</th><th>What the report says happened</th><th>Where</th></tr>';
   for(const [amt,what,sp] of DATA.rows)
-    h+='<tr><td class="n">'+esc(amt)+'</td><td>'+esc(what)+'</td><td>'+(sp.length?sp.map(([a,b],i)=>'<a data-a="'+a+'" data-b="'+b+'" data-v="1" href="'+link(a,b,1)+'">'+(i?'table':'Audit '+pg(a,b,bytes))+'</a>').join(' · '):'<span class="mute">Investigation p. 9 (text not yet on archive.org)</span>')+'</td></tr>';
+   h+='<tr><td class="n">'+esc(amt)+'</td><td>'+esc(what)+'</td><td>'+sp.map(([a,b,k],i)=>'<a data-k="'+k+'" data-a="'+a+'" data-b="'+b+'" data-v="1" href="'+link(k,a,b,1)+'">'+(i?'table':DOCS[k].name+' '+pg(a,b,DOCS[k].bytes))+'</a>').join(' · ')+'</td></tr>';
   h+='</table>';
   for(const s of DATA.sections){
-    curSec=s.title.replace(/^\$[\d,.]+\s*/,'').slice(0,60)||s.title;h+='<h2 id="s'+(DATA.sections.indexOf(s)+1)+'">'+esc(s.title)+'</h2>'+(s.note?'<p class="mute">'+esc(s.note)+'</p>':'');
-    h+=s.items.length?s.items.map(([a,b])=>quote(a,b)).join(''):'<p class="mute">Quoted from the investigation, whose text is not yet on archive.org; nothing is shown here until it can be read from there.</p>';
+   curSec=s.title.replace(/^\$[\d,.]+\s*/,'').slice(0,60)||s.title;
+   h+='<h2 id="s'+(DATA.sections.indexOf(s)+1)+'">'+esc(s.title)+'</h2>'+(s.note?'<p class="mute">'+esc(s.note)+'</p>':'')+s.items.map(([a,b,k])=>quote(a,b,k)).join('');
   }
   const o=document.getElementById('out');o.innerHTML=h;o.hidden=false;
-  const say=()=>{st.textContent='Read '+buf.byteLength.toLocaleString()+' bytes from '+from+'; SHA-256 matches the file these positions were made for.'};say();
-  if(SRC!==IA){const t=setInterval(async()=>{try{await verified(IA);SRC=IA;clearInterval(t);from='archive.org';
-    o.querySelectorAll('a[data-a]').forEach(a=>{a.href=link(+a.dataset.a,+a.dataset.b,a.dataset.v)});say()}catch(e){}},60000)}
- }catch(e){st.className='bad';st.textContent='No quotes shown: '+e.message+'. They appear only when read from the archive.org copy.'}
+  const say=()=>{st.textContent='SHA-256 checked against the files these positions were made for. '+(notes.length?'Read: '+notes.join('; ')+'.':'Read from archive.org.')};say();
+  if(DOCS.A.src!==DOCS.A.ia){const t=setInterval(async()=>{try{await verified(DOCS.A.ia,DOCS.A);DOCS.A.src=DOCS.A.ia;clearInterval(t);notes.shift();
+    o.querySelectorAll('a[data-k="A"]').forEach(a=>{a.href=link('A',+a.dataset.a,+a.dataset.b,a.dataset.v)});say()}catch(e){}},60000)}
+ }catch(e){st.className='bad';st.textContent='No quotes shown: '+e.message+'. They appear only when read from a copy that matches the file the positions were made for.'}
 })();
 </script></body></html>
