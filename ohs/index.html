@@ -15,7 +15,8 @@ blockquote p{margin:.3rem 0}blockquote pre{white-space:pre;overflow-x:auto;font:
 cite{display:block;font-style:normal;color:var(--mute);font-size:.9rem}
 #status{padding:.6rem .8rem;border:1px solid var(--line);margin:1rem 0}
 #status.bad{border-color:var(--rule);color:var(--rule)}
-</style></head><body><main>
+nav.crumbs{font-size:.9rem;color:var(--mute);margin-bottom:.8rem}nav.crumbs a{text-decoration:none}nav.crumbs span+span:before,nav.crumbs a+span:before{content:'›';margin:0 .4rem}cite .trail{display:block}</style></head><body><main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">archiveo</a><span>OHS audit</span><span id="crumb-here">The figures</span></nav>
 <h1>The figures, and what the auditor said about each activity</h1>
 <p>Every quotation on this page is read, when you open it, straight out of the Metro Internal Audit report text kept on archive.org, by byte position. None of it is typed here. Each quote links to <a href="../">archiveo</a>, which opens the same bytes highlighted.</p>
 <div id="status">Reading the report from archive.org…</div>
@@ -42,16 +43,16 @@ function pg(a,b,bytes){const x=page(bytes,a),y=page(bytes,b);return x===y?'p. '+
   try{buf=await verified(IA);SRC=IA}catch(e){from='the copy beside this page (archive.org does not serve the text yet)';buf=await verified(HOSTED)}
   const bytes=new Uint8Array(buf);
   const dec=new TextDecoder('utf-8',{fatal:true});
-  const quote=(a,b)=>{const t=dec.decode(bytes.slice(a,b+1));const lab='Audit '+pg(a,b,bytes);
+  let curSec='';const quote=(a,b)=>{const t=dec.decode(bytes.slice(a,b+1));const lab='Audit '+pg(a,b,bytes);
     const multi=t.split('\n').some(l=>/\S\s{3,}\S/.test(l));
     const body=multi?'<pre>'+esc(t.trim())+'</pre>':'<p>'+esc(t.replace(/\s*\n\s*/g,' ').trim())+'</p>';
-    return '<blockquote>'+body+'<cite>— '+lab.replace('Audit','Audit,')+' · <a data-a="'+a+'" data-b="'+b+'" data-l="'+lab+'" href="'+link(a,b,lab)+'">open in archiveo</a></cite></blockquote>'};
+    return '<blockquote>'+body+'<cite><span class="trail">'+esc(curSec)+' › Audit report › '+pg(a,b,bytes)+'</span>— '+lab.replace('Audit','Audit,')+' · <a data-a="'+a+'" data-b="'+b+'" data-l="'+lab+'" href="'+link(a,b,lab)+'">open in archiveo</a></cite></blockquote>'};
   let h='<table><tr><th>Amount</th><th>What the report says happened</th><th>Where</th></tr>';
   for(const [amt,what,sp] of DATA.rows)
     h+='<tr><td class="n">'+esc(amt)+'</td><td>'+esc(what)+'</td><td>'+(sp.length?sp.map(([a,b],i)=>'<a data-a="'+a+'" data-b="'+b+'" data-l="Audit '+pg(a,b,bytes)+'" href="'+link(a,b,'Audit '+pg(a,b,bytes))+'">'+(i?'table':'Audit '+pg(a,b,bytes))+'</a>').join(' · '):'<span class="mute">Investigation p. 9 (text not yet on archive.org)</span>')+'</td></tr>';
   h+='</table>';
   for(const s of DATA.sections){
-    h+='<h2>'+esc(s.title)+'</h2>'+(s.note?'<p class="mute">'+esc(s.note)+'</p>':'');
+    curSec=s.title.replace(/^\$[\d,.]+\s*/,'').slice(0,60)||s.title;h+='<h2 id="s'+(DATA.sections.indexOf(s)+1)+'">'+esc(s.title)+'</h2>'+(s.note?'<p class="mute">'+esc(s.note)+'</p>':'');
     h+=s.items.length?s.items.map(([a,b])=>quote(a,b)).join(''):'<p class="mute">Quoted from the investigation, whose text is not yet on archive.org; nothing is shown here until it can be read from there.</p>';
   }
   const o=document.getElementById('out');o.innerHTML=h;o.hidden=false;
