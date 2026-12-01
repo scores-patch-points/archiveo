@@ -2140,6 +2140,27 @@ function loadRoute() {
   const want = selfUrl(toHash(S));
   if (want !== location.pathname + location.search + location.hash) history.replaceState(null, '', want);
   render(); syncUrl(); stage.scrollTop = 0;
+  mergePassages();
+}
+// A report kept beside archiveo has its quoted passages listed (pageview.js). Opening a link to one passage lists the others too, so a link stays short.
+async function mergePassages() {
+  let changed = false;
+  for (const src of S.sources) {
+    if (src.merged || src.error) continue;
+    const reg = ArchiveoPageView.companion(src.url); if (!reg) continue;
+    src.merged = true;
+    const list = await ArchiveoPageView.passagesOf(reg);
+    const key = sp => sp.kind === 'range' ? sp.start + '-' + sp.end : '';
+    const have = new Set(src.spans.map(key));
+    const fp = S.focus && S.sources[S.focus.si] === src ? partOf(src, S.focus.part) : null, focusSp = typeof fp === 'number' ? src.spans[fp] : null;
+    let added = 0;
+    for (const p of list) if (!have.has(p.start + '-' + p.end)) { src.spans.push({ kind: 'range', start: p.start, end: p.end, label: p.label }); added++; }
+    if (!added) continue;
+    src.spans.sort((x, y) => (x.start || 0) - (y.start || 0) || (x.end || 0) - (y.end || 0));
+    if (focusSp) S.focus = { si: S.focus.si, part: src.spans.indexOf(focusSp) };
+    changed = true;
+  }
+  if (changed) commit();
 }
 function readRoute() {
   const hs = location.hash.slice(1);
