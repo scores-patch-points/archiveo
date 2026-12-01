@@ -4,7 +4,8 @@
 (function (root) {
   'use strict';
   const base = new URL('.', (document.currentScript && document.currentScript.src) || location.href).href;
-  const REG = [{ match: /\/audit-financial-processes\.txt$/, map: 'ohs/pdf/audit-financial-processes.json', pdf: 'https://archive.org/download/nashville-ohs-financial-processes-audit-2026-12-01/OHS-Financial-Processes-Audit-2026-12-01.pdf' }];
+  const REG = [{ match: /\/audit-financial-processes\.txt$/, map: 'ohs/pdf/audit-financial-processes.json', pdf: 'https://archive.org/download/nashville-ohs-financial-processes-audit-2026-12-01/OHS-Financial-Processes-Audit-2026-12-01.pdf', pics: 'ohs/pdf/' },
+    { match: /\/investigation-CASE2025-001\.txt$/, map: 'ohs/pdf/investigation-CASE2025-001.json', pdf: base + 'ohs/OHS-ARPA-Investigation-Report-CASE2025-001-2026-12-01.pdf', pics: 'ohs/pdf/' }];
   const companion = url => { try { const p = new URL(url).pathname; return REG.find(r => r.match.test(p)) || null; } catch { return null; } };
   const maps = new Map();
   const getMap = r => { if (!maps.has(r.map)) maps.set(r.map, fetch(base + r.map).then(x => { if (!x.ok) throw new Error('The page pictures are not available.'); return x.json(); })); return maps.get(r.map); };
@@ -28,7 +29,7 @@
       reg.pdf ? el('a', { href: reg.pdf, target: '_blank', rel: 'noopener', text: 'The PDF on archive.org' }) : ''));
     const scroll = el('div', { class: 'pvscroll' }); const boxes = [];
     map.pages.forEach((p, i) => {
-      const box = el('div', { class: 'pvpage', style: `aspect-ratio:${p.w}/${p.h}` }, el('img', { src: base + 'ohs/pdf/' + p.img, loading: 'lazy', alt: 'Page ' + (i + 1) }), el('span', { class: 'pvnum', text: String(i + 1) }));
+      const box = el('div', { class: 'pvpage', style: `aspect-ratio:${p.w}/${p.h}` }, el('img', { src: base + reg.pics + p.img, loading: 'lazy', alt: 'Page ' + (i + 1) }), el('span', { class: 'pvnum', text: String(i + 1) }));
       boxes.push(box); scroll.append(box);
     });
     function paint() {
