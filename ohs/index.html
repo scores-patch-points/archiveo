@@ -18,7 +18,7 @@ cite{display:block;font-style:normal;color:var(--mute);font-size:.9rem}
 nav.crumbs{font-size:.9rem;color:var(--mute);margin-bottom:.8rem}nav.crumbs a{text-decoration:none}nav.crumbs span+span:before,nav.crumbs a+span:before{content:'›';margin:0 .4rem}cite .trail{display:block}</style></head><body><main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">archiveo</a><span>OHS audit</span><span id="crumb-here">The figures</span></nav>
 <h1>The figures, and what the auditor said about each activity</h1>
-<p>Every quotation on this page is read, when you open it, straight out of the Metro Internal Audit report text kept on archive.org, by byte position. None of it is typed here. Each quote links to <a href="../">archiveo</a>, which opens the same bytes highlighted.</p>
+<p>Every quotation on this page is read, when you open it, straight out of the Metro Internal Audit report text kept on archive.org, by byte position. None of it is typed here. Each quote opens in <a href="../">archiveo</a>, on the page of the PDF it comes from with the words highlighted, or as the text.</p>
 <div id="status">Reading the report from archive.org…</div>
 <div id="out" hidden></div>
 <p class="mute"><small>Source: Metro Nashville Internal Audit, <i>Audit of Office of Homeless Services Financial Processes</i>, released December 1, 2026. <a href="https://archive.org/details/nashville-ohs-financial-processes-audit-2026-12-01">The PDF and text on archive.org</a>; <a href="OHS-Financial-Processes-Audit-2026-12-01.pdf">a copy of the PDF kept here</a>. The Netspend figure is from the separate investigation (CASE2025-001), whose text is not yet on archive.org, so none of its words are quoted here; read it alongside, including its conclusion on intent (p. 10). Do not add the figures together: CORT and Wayfair, for example, appear in more than one table.</small></p>
@@ -32,7 +32,7 @@ const DATA={"rows": [["$3,291,744.30", "293 invoices without a purchase order", 
 const ARCH='../';
 // One link carries every quoted passage, so archiveo opens on the clicked one with all of them listed in its left panel.
 let ALL=[];
-const link=(a,b)=>{const i=ALL.findIndex(x=>x[0]==a&&x[1]==b);return ARCH+'#u='+SRC+ALL.map(x=>'&s='+x[0]+'-'+x[1]+':'+encodeURIComponent(x[2])).join('')+'&f=1.'+(i+1)};
+const link=(a,b,v)=>{const i=ALL.findIndex(x=>x[0]==a&&x[1]==b);return ARCH+'#u='+SRC+ALL.map(x=>'&s='+x[0]+'-'+x[1]+':'+encodeURIComponent(x[2])).join('')+'&f=1.'+(i+1)+(v?'&v=pdf':'')};
 async function verified(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error(url+' answered '+r.status);const buf=await r.arrayBuffer();if(buf.byteLength!==LEN||hex(await crypto.subtle.digest('SHA-256',buf))!==SHA)throw new Error('the file at '+url+' is not the one these positions were made for');return buf}
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -52,10 +52,10 @@ function pg(a,b,bytes){const x=page(bytes,a),y=page(bytes,b);return x===y?'p. '+
   let curSec='';const quote=(a,b)=>{const t=dec.decode(bytes.slice(a,b+1));const lab='Audit '+pg(a,b,bytes);
     const multi=t.split('\n').some(l=>/\S\s{3,}\S/.test(l));
     const body=multi?'<pre>'+esc(t.trim())+'</pre>':'<p>'+esc(t.replace(/\s*\n\s*/g,' ').trim())+'</p>';
-    return '<blockquote>'+body+'<cite><span class="trail">'+esc(curSec)+' › Audit report › '+pg(a,b,bytes)+'</span>— '+lab.replace('Audit','Audit,')+' · <a data-a="'+a+'" data-b="'+b+'" data-l="'+lab+'" href="'+link(a,b)+'">open in archiveo</a></cite></blockquote>'};
+    return '<blockquote>'+body+'<cite><span class="trail">'+esc(curSec)+' › Audit report › '+pg(a,b,bytes)+'</span>— '+lab.replace('Audit','Audit,')+' · <a data-a="'+a+'" data-b="'+b+'" data-v="1" href="'+link(a,b,1)+'">see it in the PDF</a> · <a data-a="'+a+'" data-b="'+b+'" href="'+link(a,b)+'">read the text</a></cite></blockquote>'};
   let h='<table><tr><th>Amount</th><th>What the report says happened</th><th>Where</th></tr>';
   for(const [amt,what,sp] of DATA.rows)
-    h+='<tr><td class="n">'+esc(amt)+'</td><td>'+esc(what)+'</td><td>'+(sp.length?sp.map(([a,b],i)=>'<a data-a="'+a+'" data-b="'+b+'" data-l="Audit '+pg(a,b,bytes)+'" href="'+link(a,b)+'">'+(i?'table':'Audit '+pg(a,b,bytes))+'</a>').join(' · '):'<span class="mute">Investigation p. 9 (text not yet on archive.org)</span>')+'</td></tr>';
+    h+='<tr><td class="n">'+esc(amt)+'</td><td>'+esc(what)+'</td><td>'+(sp.length?sp.map(([a,b],i)=>'<a data-a="'+a+'" data-b="'+b+'" data-v="1" href="'+link(a,b,1)+'">'+(i?'table':'Audit '+pg(a,b,bytes))+'</a>').join(' · '):'<span class="mute">Investigation p. 9 (text not yet on archive.org)</span>')+'</td></tr>';
   h+='</table>';
   for(const s of DATA.sections){
     curSec=s.title.replace(/^\$[\d,.]+\s*/,'').slice(0,60)||s.title;h+='<h2 id="s'+(DATA.sections.indexOf(s)+1)+'">'+esc(s.title)+'</h2>'+(s.note?'<p class="mute">'+esc(s.note)+'</p>':'');
@@ -64,7 +64,7 @@ function pg(a,b,bytes){const x=page(bytes,a),y=page(bytes,b);return x===y?'p. '+
   const o=document.getElementById('out');o.innerHTML=h;o.hidden=false;
   const say=()=>{st.textContent='Read '+buf.byteLength.toLocaleString()+' bytes from '+from+'; SHA-256 matches the file these positions were made for.'};say();
   if(SRC!==IA){const t=setInterval(async()=>{try{await verified(IA);SRC=IA;clearInterval(t);from='archive.org';
-    o.querySelectorAll('a[data-a]').forEach(a=>{a.href=link(+a.dataset.a,+a.dataset.b)});say()}catch(e){}},60000)}
+    o.querySelectorAll('a[data-a]').forEach(a=>{a.href=link(+a.dataset.a,+a.dataset.b,a.dataset.v)});say()}catch(e){}},60000)}
  }catch(e){st.className='bad';st.textContent='No quotes shown: '+e.message+'. They appear only when read from the archive.org copy.'}
 })();
 </script></body></html>

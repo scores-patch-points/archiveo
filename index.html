@@ -20,6 +20,7 @@
 <script src="vendor/alhazen.js"></script>
 <script src="derive.js"></script>
 <script src="derive-browser.js"></script>
+<script src="pageview.js"></script>
 <style>
 /* Plain, conventional page furniture: system fonts, neutral grays, ordinary links and buttons.
    Our purple (#51489a on light, #b8b0e0 on dark, from the EO "Existence" cards on mikelacy.site) is the only accent;
@@ -144,9 +145,19 @@ input.who:hover,input.who:focus{border-bottom-color:var(--badge)}
 
 /* span view */
 .spanview{padding-top:26px}
+.pvroot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg2)}
+.pvtop{background:var(--bg);border-bottom:1px solid var(--hair);padding:8px 14px;display:flex;flex-direction:column;gap:6px}
+.pvrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.pvcrumb{display:flex;gap:8px;min-width:0;color:var(--muted);font-size:13px}.pvcrumb span+span:before{content:'/';margin-right:8px}.pvcrumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pvcrumb .cur{color:var(--name)}
+.pvinfo{color:var(--muted);font-size:13px}
+.pvscroll{flex:1;overflow:auto;padding:16px 8px 80px}
+.pvpage{position:relative;width:min(900px,100%);margin:0 auto 14px;background:#fff;box-shadow:0 0 0 1px var(--hair)}.pvpage img{display:block;width:100%;height:100%}
+.pvnum{position:absolute;right:8px;bottom:6px;font-size:11px;color:#888}
+.pvhl{position:absolute;background:rgba(107,33,168,.16);border-radius:2px;pointer-events:none}.pvhl.on{background:rgba(255,200,0,.5);outline:1.5px solid rgba(190,120,0,.9)}
 .actions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
 .actions button{font-size:13px;padding:3px 10px}
 .bytehead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 0;border-top:1px solid var(--hair)}
+.more,.opts{margin:0 0 6px}.more>summary,.opts>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:4px 0}
 .bytehead .lab{font-size:13px;font-weight:700;color:var(--muted)}
 .controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--muted)}
 .controls label{display:flex;gap:6px;align-items:center}
@@ -257,14 +268,15 @@ footer{margin-top:30px;color:var(--muted);font-size:13px}
 
 /* narrow frame: sources/parts become a drawer (media queries follow the iframe, not the host page) */
 @media (max-width:720px){
-  .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stage"}
-  .nav{position:absolute;z-index:6;top:46px;bottom:0;left:0;width:min(88%,340px);transform:translateX(-104%);box-shadow:0 0 0 1px var(--hair)}
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top" "stage"}
+  .top{flex-wrap:wrap;padding:6px 14px;row-gap:2px}
+  .nav{position:absolute;z-index:6;top:var(--toph,46px);bottom:0;left:0;width:min(88%,340px);transform:translateX(-104%);box-shadow:0 0 0 1px var(--hair)}
   .shell.anim .nav{transition:transform .16s ease}
   .shell.nav-open .nav{transform:none}
-  #scrim{position:absolute;inset:46px 0 0 0;z-index:5;background:rgba(0,0,0,.45);border:0;border-radius:0;display:none}
+  #scrim{position:absolute;inset:var(--toph,46px) 0 0 0;z-index:5;background:rgba(0,0,0,.45);border:0;border-radius:0;display:none}
   .shell.nav-open #scrim{display:block}
   #navtoggle{display:inline-grid}
-  .crumbs{display:none}
+  .crumbs{order:9;flex:1 0 100%;font-size:13px;padding-bottom:4px}
   .hero{padding-top:22px}
 }
 @media (prefers-reduced-motion:reduce){.shell.anim .nav{transition:none}}
@@ -535,7 +547,7 @@ function parseRoute(raw) {
     if (k === 'u') { cur = newSource(safeDecode(rawV)); cur.spans.push(...pending); pending.length = 0; st.sources.push(cur); }
     else if (k === 's') addTokens(rawV, cur ? cur.spans : pending);
     else if (k === 'c') st.ctx = Math.min(65536, Math.max(0, parseInt(rawV, 10) || 0));
-    else if (k === 'v') st.view = rawV === 'text' || rawV === 'hex' ? 'text' : 'doc';   // v=hex links from older versions open as plain text
+    else if (k === 'v') st.view = rawV === 'text' || rawV === 'hex' ? 'text' : rawV === 'pdf' ? 'pdf' : 'doc';   // v=hex links from older versions open as plain text
     else if (k === 'e') { const v = encFromLabel(rawV); if (v) { if (cur) cur.enc = v; else st.enc = v; } }   // belongs to the u= before it
     else if (k === 'd') { if (cur && /^[0-9a-f]{64}$/.test(rawV)) cur.from = rawV; }   // regex-ok: a sha-256; the PDF this text was read from
     else if (k === 'n') { if (cur) cur.name = safeDecode(rawV).slice(0, 200); }      // a file's name, for a local: source
@@ -575,6 +587,7 @@ function toHash(st) {
     const f = focusToken(st); if (f) parts.push(f);
     if (st.ctx) parts.push('c=' + st.ctx);
     if (st.view === 'text') parts.push('v=text');
+    else if (st.view === 'pdf') parts.push('v=pdf');
   }
   return parts.join('&');
 }
@@ -1175,9 +1188,10 @@ function renderCrumbs() {
   const src = S.sources[S.focus.si], p = partOf(src, S.focus.part);
   c.append(h('span', { text: '/' }), h('span', { class: p === null ? 'cur' : '', text: src.needPicker || srcName(src.url) }));
   if (!src.error && !src.needPicker && !src.needFile) c.append(h('span', { text: '/' }),
-    h('span', { class: 'cur', text: p === 'b' ? 'Read' : `Passage ${p + 1}${src.spans[p].label ? ': ' + src.spans[p].label : ''}` }));
+    h('span', { class: 'cur', text: p === 'b' ? 'Read' : `Passage ${p + 1} of ${src.spans.length}${src.spans[p].label ? ': ' + src.spans[p].label : ''}` }));
 }
 function syncChrome() {
+  { const t = document.querySelector('.top'); if (t) document.documentElement.style.setProperty('--toph', t.offsetHeight + 'px'); }
   const total = S.sources.reduce((n, s) => n + s.spans.length, 0);
   $('#copylink').disabled = !S.sources.length && !S.search;
   const use = $('#usebtn'); use.hidden = !EMBED; use.textContent = ACTION; use.disabled = total === 0;
@@ -1562,6 +1576,20 @@ function stageIndex(inner) {
 }
 
 /* ---------- stage: one passage ---------- */
+let pvOpening = false;
+async function openPageView(src, i) {          // the passages of this source, on the pages of the PDF they came from
+  const reg = ArchiveoPageView.companion(src.url);
+  try {
+    const res = await doFetch(src.url, {}); if (!res.ok) throw new Error(`The server answered HTTP ${res.status}.`);
+    const all = new Uint8Array(await res.arrayBuffer()), textSha = await sha256Hex(all), size = all.length; sizes.set(src.url, size);
+    const spans = src.spans.map(sp => { const r = knownRange({ url: src.url, size }, sp); return r && { start: r.a, end: r.b, label: sp.label || '' }; }).filter(Boolean);
+    const at = Math.min(Math.max(0, partOf(src, S.focus && S.focus.part) | 0), spans.length - 1);
+    await ArchiveoPageView.open(reg, { url: src.url, name: srcName(src.url), spans, focus: at, textSha,
+      onClose: () => { if (S.view === 'pdf') S.view = 'doc'; commit(); },
+      setFocus: k => { if (S.focus && S.focus.part !== k) { S.focus = { si: S.focus.si, part: k }; syncUrl(); } } });
+    if (S.view !== 'pdf') { S.view = 'pdf'; syncUrl(); }
+  } catch (err) { if (S.view === 'pdf') S.view = 'doc'; messages = [`Could not show the PDF pages: ${err.message || err}`]; syncUrl(); render(); }
+}
 function spanView(src, sp, i, si) {
   const wrap = h('section', { class: 'spanview' });
   const qbody = h('div', { class: 'qbody' }, h('p', { class: 'qtext dim', text: 'Loading…' }));
@@ -1573,13 +1601,18 @@ function spanView(src, sp, i, si) {
   const bLink = h('button', { type: 'button', class: 'primary', text: 'Copy link' });
   const bSave = h('button', { type: 'button', text: 'Save text', disabled: true });
   const bSee = h('button', { type: 'button', text: 'Read around it' });
+  const pvReg = ArchiveoPageView.companion(src.url);
+  const bPdf = h('button', { type: 'button', class: 'primary', text: 'See it in the PDF', hidden: !pvReg });
+  bPdf.onclick = () => openPageView(src, i);
   const bDel = h('button', { type: 'button', class: 'ghost', text: 'Remove passage' });
   const bBackup = h('button', { type: 'button', text: 'Back up to Wayback', title: 'Have the Wayback Machine keep this passage, through your gateway', disabled: true });
   const backupBox = h('div', { class: 'backup', hidden: true, 'aria-live': 'polite' });
   const bytes = h('div', { class: 'bytes' });
   const lab = h('span', { class: 'lab', text: 'Passage' });
-  wrap.append(h('div', { class: 'quote' }, qbody, who, cite), h('div', { class: 'actions' }, bLink, bCopy, bSave, bBackup, bSee, bDel), backupBox,
-    h('div', { class: 'bytehead' }, lab, controls(src, true)), bytes);
+  const more = h('details', { class: 'more' }, h('summary', { text: 'More' }), h('div', { class: 'actions' }, bSave, bBackup, bSee, bDel));
+  const opts = h('details', { class: 'opts' }, h('summary', { text: 'Display options' }), controls(src, true));
+  wrap.append(h('div', { class: 'quote' }, qbody, who, cite), h('div', { class: 'actions' }, bPdf, bLink, bCopy), more, backupBox,
+    h('div', { class: 'bytehead' }, lab, opts), bytes);
 
   const encAtBuild = encOf(src);
   let range = null, mid = null, midText = '';
@@ -2068,6 +2101,7 @@ function stageSource(inner) {
   if (proxy) inner.append(h('div', { class: 'note', style: 'margin-top:14px', text: `Loading through your proxy at ${srcHost(proxy.replace('{url}', 'x'))}.` }));
   const p = partOf(src, S.focus.part);
   inner.append(p === 'b' ? browsePanel(src) : spanView(src, src.spans[p], p, si));
+  if (S.view === 'pdf' && p !== 'b' && !pvOpening && !ArchiveoPageView.isOpen() && ArchiveoPageView.companion(src.url)) { pvOpening = true; openPageView(src, p).finally(() => { pvOpening = false; }); }
 }
 
 /* ---------- render ---------- */

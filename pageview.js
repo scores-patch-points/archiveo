@@ -1,0 +1,50 @@
+/* archiveo: show a passage on the pages of the PDF it came from.
+ * A text file can have a companion: the page pictures of the PDF and, for every word, its byte range in that text and its box on the page.
+ * The companion is used only if the text it was made from has the same SHA-256 as the text being read, so a highlight can only sit on the words it names. */
+(function (root) {
+  'use strict';
+  const base = new URL('.', (document.currentScript && document.currentScript.src) || location.href).href;
+  const REG = [{ match: /\/audit-financial-processes\.txt$/, map: 'ohs/pdf/audit-financial-processes.json', pdf: 'https://archive.org/download/nashville-ohs-financial-processes-audit-2026-12-01/OHS-Financial-Processes-Audit-2026-12-01.pdf' }];
+  const companion = url => { try { const p = new URL(url).pathname; return REG.find(r => r.match.test(p)) || null; } catch { return null; } };
+  const maps = new Map();
+  const getMap = r => { if (!maps.has(r.map)) maps.set(r.map, fetch(base + r.map).then(x => { if (!x.ok) throw new Error('The page pictures are not available.'); return x.json(); })); return maps.get(r.map); };
+  const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) { if (x === 'text') e.textContent = v; else if (x === 'class') e.className = v; else if (x.startsWith('on')) e[x] = v; else e.setAttribute(x, v); } e.append(...k); return e; };
+  let root_ = null;
+  function close() { if (root_) { root_.remove(); root_ = null; document.body.style.overflow = ''; } }
+  // opts: { url, name, spans: [{start,end,label}], focus, textSha (sha-256 of the text as read), onClose, setFocus }
+  async function open(reg, opts) {
+    close();
+    const map = await getMap(reg);
+    if (map.text_sha256 !== opts.textSha) throw new Error('These page pictures were made from a different text than the one being read, so no highlight is shown.');
+    const spans = opts.spans; let focus = opts.focus;
+    const hit = (page, a, b) => page.words.filter(w => w[1] >= a && w[0] <= b);
+    const lines = ws => { const out = []; for (const w of ws) { const [, , x0, y0, x1, y1] = w, l = out[out.length - 1]; if (l && Math.abs(l.y0 - y0) < 2 && x0 - l.x1 < 14) { l.x1 = Math.max(l.x1, x1); l.y1 = Math.max(l.y1, y1); } else out.push({ x0, y0, x1, y1 }); } return out; };
+    const pageOf = i => map.pages.findIndex(p => hit(p, spans[i].start, spans[i].end).length);
+    const crumb = el('nav', { class: 'pvcrumb', 'aria-label': 'Where you are' });
+    const info = el('span', { class: 'pvinfo' });
+    const prev = el('button', { type: 'button', text: '← Previous' }), next = el('button', { type: 'button', text: 'Next →' });
+    const back = el('button', { type: 'button', class: 'primary', text: 'Back to the text', onclick: () => { close(); opts.onClose && opts.onClose(); } });
+    const top = el('div', { class: 'pvtop' }, el('div', { class: 'pvrow' }, el('strong', { text: 'archiveo' }), crumb), el('div', { class: 'pvrow' }, back, prev, next, info,
+      reg.pdf ? el('a', { href: reg.pdf, target: '_blank', rel: 'noopener', text: 'The PDF on archive.org' }) : ''));
+    const scroll = el('div', { class: 'pvscroll' }); const boxes = [];
+    map.pages.forEach((p, i) => {
+      const box = el('div', { class: 'pvpage', style: `aspect-ratio:${p.w}/${p.h}` }, el('img', { src: base + 'ohs/pdf/' + p.img, loading: 'lazy', alt: 'Page ' + (i + 1) }), el('span', { class: 'pvnum', text: String(i + 1) }));
+      boxes.push(box); scroll.append(box);
+    });
+    function paint() {
+      document.querySelectorAll('.pvhl').forEach(n => n.remove());
+      spans.forEach((sp, k) => map.pages.forEach((p, i) => { for (const l of lines(hit(p, sp.start, sp.end))) boxes[i].append(el('div', { class: 'pvhl' + (k === focus ? ' on' : ''), style: `left:${(l.x0 - 1.5) / p.w * 100}%;top:${(l.y0 - 1) / p.h * 100}%;width:${(l.x1 - l.x0 + 3) / p.w * 100}%;height:${(l.y1 - l.y0 + 2) / p.h * 100}%` })); }));
+      const pg = pageOf(focus), sp = spans[focus];
+      crumb.replaceChildren(el('span', { text: opts.name }), el('span', { text: 'Page ' + (pg + 1) }), el('span', { class: 'cur', text: 'Passage ' + (focus + 1) + ' of ' + spans.length + (sp.label ? ': ' + sp.label : '') }));
+      info.textContent = 'Page ' + (pg + 1) + ' of ' + map.pages.length;
+      prev.disabled = focus === 0; next.disabled = focus === spans.length - 1;
+      const t = boxes[pg], first = lines(hit(map.pages[pg], sp.start, sp.end))[0];
+      if (t) requestAnimationFrame(() => scroll.scrollTo({ top: t.offsetTop - 8 + (first ? first.y0 / map.pages[pg].h * t.offsetHeight - 120 : 0) }));
+      opts.setFocus && opts.setFocus(focus);
+    }
+    prev.onclick = () => { focus--; paint(); }; next.onclick = () => { focus++; paint(); };
+    root_ = el('div', { class: 'pvroot', role: 'dialog', 'aria-label': 'The PDF pages' }, top, scroll);
+    document.body.append(root_); document.body.style.overflow = 'hidden'; paint();
+  }
+  root.ArchiveoPageView = { companion, open, close, isOpen: () => !!root_ };
+})(self);
