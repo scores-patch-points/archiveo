@@ -683,7 +683,17 @@ const store = {
 };
 let proxy = store.get('archiveo.proxy') || '';
 const proxied = url => proxy ? proxy.replace('{url}', encodeURIComponent(url)) : url;
-const doFetch = (url, init = {}) => fetch(proxied(url), { credentials: 'omit', referrerPolicy: 'no-referrer', mode: 'cors', redirect: 'follow', ...init });
+// A file archive.org has not published yet, with a byte-identical copy pinned to a git commit. The copy is read only if archive.org's own file cannot be.
+const MIRRORS = new Map([['https://archive.org/download/nashville-ohs-financial-processes-audit-2026-12-01/audit-financial-processes.txt',
+  'https://raw.githubusercontent.com/scores-patch-points/archiveo/f5e5f6996c07c32d6ad7956fc09717ae2ded6517/ohs/audit-financial-processes.txt']]);
+const mirrorUsed = new Set();
+const rawFetch = (url, init = {}) => fetch(proxied(url), { credentials: 'omit', referrerPolicy: 'no-referrer', mode: 'cors', redirect: 'follow', ...init });
+const doFetch = async (url, init = {}) => {
+  const m = MIRRORS.get(url);
+  if (!m) return rawFetch(url, init);
+  try { const r = await rawFetch(url, init); if (r.ok || r.status !== 404) return r; } catch { /* fall through to the copy */ }
+  mirrorUsed.add(url); return rawFetch(m, init);
+};
 
 /* ---------- network ---------- */
 const queue = []; let active = 0;
@@ -2089,6 +2099,7 @@ function derivedBanner(src) {
 function stageSource(inner) {
   const src = S.sources[S.focus.si], si = S.focus.si;
   if (src.note) inner.append(h('div', { class: 'note', style: 'margin-top:14px', text: src.note }));
+  if (mirrorUsed.has(src.url)) inner.append(h('div', { class: 'note', style: 'margin-top:14px', text: 'archive.org has not published this file yet, so this is the byte-identical copy kept in the archiveo repository (pinned to a git commit). Passages will read from archive.org once it serves the file.' }));
   if (src.error) { inner.append(h('div', { class: 'shead' }, h('h2', { text: 'Can’t load this' })), h('div', { class: 'err', text: src.error })); return; }
   if (src.needFile) { inner.append(needFileUI(src)); return; }
   { const db = derivedBanner(src); if (db) inner.append(db); }
