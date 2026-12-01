@@ -1,0 +1,1167 @@
+                   METROPOLITAN NASHVILLE GOVERNMENT
+                            OFFICE OF INTERNAL AUDIT
+
+
+
+
+      Audit of the Office of Homeless Services –
+                  Financial Processes
+                                December 1, 2026
+
+
+
+
+                 Metropolitan Nashville Audit Committee Members
+Tom Bates | Angie Henderson | Delishia Porterfield | Jenneen Reed | Matthew Scanlan | Jason Spain
+                         Executive Summary
+Why This Audit Matters
+Fiscal management of Office of Homeless Services’ funds impacts the efficacy of
+Nashville’s efforts to address homelessness. Proper management ensures that money
+allocated to addressing homelessness is spent as intended.
+
+Audit Objectives and Scope
+The objectives of this audit are to determine if:
+   •   The Office of Homeless Services has processes and internal controls to ensure
+       expenditures are properly requested, approved, tracked, and monitored.
+   •   The Office of Homeless Services has processes and internal controls to ensure
+       grant contracts issued are properly approved, distributed, and monitored.
+The scope of this audit included the financial processes of the Office of Homeless Services
+from July 1, 2023, through September 30, 2025.
+The following areas were not included in the scope of the audit:
+   •   Payroll
+   •   Credit cards – addressed in the investigation report
+   •   Portions of the landlord engagement fund – addressed in the investigation report
+   •   Reimbursements – addressed in the investigation report
+
+What We Found
+The Office of Homeless Services is dedicated to providing important services to the
+homeless population. The Office of Homeless Services generally did not have processes
+and internal controls to ensure expenditures were properly requested, approved, tracked,
+and monitored. The department generally did not have processes and internal controls to
+ensure grant contracts issued are properly approved, distributed, and monitored.
+Additionally, the Metropolitan Clerk did not maintain required nonprofit appropriations
+documentation.
+
+What We Recommend
+The Office of Homeless Services should create and implement policies and procedures
+that reasonably mitigate risks to achieving their objectives in the following areas:
+   •   Training of financial staff
+   •   Budgeting and accounting for expenditures
+   •   Non-procurement spending with vendors
+   •   Contractual spending and purchase orders
+   •   Rent and grantee invoice processing
+   •   The Metro Rapid Response Fund
+   •   Nonprofit appropriations documentation
+   •   Nonprofit and charitable organizations registration status compliance
+   •   Grantee reporting
+Additionally, the Metropolitan Clerk should work with Metropolitan Nashville Council to
+ensure required nonprofit appropriation documentation is retained. The Metro Nonprofits
+Grants Manual should be revised for clarity and expanded to include a description of the
+invoice review process.
+Contents
+Executive Summary                                                                       2
+Background                                                                              4
+Objectives and Conclusions                                                              6
+Observations and Recommendations                                                        7
+Government Auditing Standards Compliance                                               35
+Scope                                                                                  35
+Methodology                                                                            35
+Audit Team                                                                             35
+Appendix A: Management Acknowledgement Letter                                          36
+
+
+Background
+In June 2022, the Mayor signed Metropolitan Council legislation creating the Office of
+Homeless Services. Prior to becoming a standalone department, the Homeless Impact
+Division, a division of Metropolitan Nashville Social Services, served to organize
+Metropolitan Nashville’s response to homelessness. Among other duties, the Office of
+Homeless Services (OHS) provides expertise and coordinates the community response to
+homelessness, provides resources and outreach regarding homelessness, provides staff
+and resources for the Continuum of Care Homelessness Planning Council, and maintains
+an inventory of direct supportive services provided to the homeless population by third-
+party organizations.
+OHS had several sources of funding during the scope period: the American Rescue Plan
+Act (ARPA), grants from various sources, and Metropolitan Nashville.
+Exhibit A: OHS Fund Actuals
+ Fund                 Category                      FY 2024 Actual ($) FY 2025 Actual ($)
+ 30216 ARPA           All Other Expenses                     7,618,838          7,768,702
+                      Salary                                   260,963            691,493
+                      Fringe Benefits                           62,812            177,804
+                      Transfers                                       -            55,944
+                                                             7,942,613          8,693,942
+ 10101 GSD General         All Other Expenses                2,742,214          2,741,043
+                           Salary                            1,785,715          2,176,634
+                           Fringe Benefits                     489,972            622,179
+                           Transfers                                  -            55,944
+                           Revenue                                    -            −3,500
+                                                             5,017,900          5,592,300
+ 30216 OHS Grants          All Other Expenses                  376,791            735,777
+                           Salary                               62,925             60,930
+                           Fringe Benefits                      21,719             20,848
+                           Revenue                            −378,667           −988,713
+                                                                82,768           −171,158
+Source: Oracle R12
+
+For the ARPA funding appropriated, Metropolitan Nashville has reported almost all
+spending under Expenditure Category 6.1, Provision of Government Services (Revenue
+Replacement). This categorization applies to all OHS ARPA related spending. The US
+Treasury provided guidance that certain 2 CFR procurement rules do not apply to funds
+used in this category. In most cases, OHS ARPA funding was governed by either grant
+contracts or, where applicable, procurement contracts. Some of these contracts were
+previously entered into by Metropolitan Nashville Social Services and carried over to OHS.
+ARPA funding for OHS was appropriated by resolutions of the Metropolitan Nashville
+Council and interagency reallocations as listed in Exhibit B.
+Exhibit B: OHS ARPA Funding as of July 14, 2025
+ Funding Mechanism                              Amount ($)
+ RS2021-1207                                                1,541,400
+ RS2022-1697                                                9,000,000
+ RS2022-1698                                                9,000,000
+ RS2022-1699                                                7,000,000
+ RS2024-490                                                 4,400,000
+ RS2024-744                                                   500,000
+ ARPA Interagency Reallocation # 3                          1,513,950
+                                         Total             32,955,350
+Source: Metropolitan Nashville Council Resolutions and Metropolitan Nashville Finance documentation
+
+As of October 10, 2025, OHS had spent $21,574,169 in ARPA funding.
+Objectives and Conclusions
+Does the Office of Homeless Services have processes and internal controls to ensure
+expenditures are properly requested, approved, tracked, and monitored?
+Generally, no. OHS training of financial personnel was lacking. Budgeting and accounting
+of expenditures was not consistent, and, in some cases, violated Metropolitan Nashville
+Finance policy. Some expenditures were made without required contracts, referenced
+insufficient contracts, or violated the Procurement Code. Departmental financial policies
+were not consistently followed, and policies specific to rent and rent-related processes
+were insufficient to address comprehensive risks of the related programs.
+
+Does the Office of Homeless Services have processes and internal controls to ensure
+grant contracts issued are properly approved, distributed, and monitored?
+Generally, no. The department’s grantee invoice review process was unclear and not
+documented. Supporting documentation for randomly sampled grantee invoices was
+insufficient. Support for nonprofit appropriations was not retained due to confusion about
+which department was required to maintain it. Some organizations that received OHS grant
+funding could not be confirmed to have been appropriately registered during the applicable
+grant contract period. Many of the required contractual grantee reports were late or
+missing.
+Observations and Recommendations
+Internal controls help organizations achieve their objectives and improve organizational
+performance. The U.S. Government Accountability Office's (GAO) Standards for Internal
+Control in the Federal Government (Green Book) provides a framework for designing,
+implementing, and operating an effective system of internal control. Effective internal
+controls help management adapt to changing operating environments, mitigate risks to
+acceptable levels, and support sound decision-making and governance of the
+organization. See Appendix B for a description of the observation Assessed Risk Rating.
+
+
+Observation A: Non-Procurement Spending
+OHS spent more than $50,000 with vendors without a contract and without established
+procurement procedures. The lack of contract usage was driven primarily by a decision
+that the Procurement Code did not apply to OHS’ purchases of furniture or rent and rent-
+related payments. Purchases made outside the Procurement Code could not be verified to
+have followed a fair, competitive, and transparent process.
+Exhibit C: Vendors Paid Over $50,000 Excluded from Procurement
+                Vendor                       Rationale for     Scope Amount ($)
+                                               Exception
+ CORT Furniture Rental                  Furniture Assistance        1,066,518.94
+ 97 WALLACE STUDIOS                     Rental Assistance             228,954.65
+ HILLSIDE CROSSING LLC                  Rental Assistance             135,834.40
+ WAYFAIR LLC                            Furniture Assistance           97,323.53
+ THE AVE NASHVILLE                      Rental Assistance              80,851.00
+                                 Total                              1,609,482.52
+Source: OHS categorization of spending, Oracle R-12
+
+No clear process for determining when purchases are exempted from the Procurement
+Code exists. Under the Procurement Code, anticipated spending in excess of $50,000 with
+a supplier generally requires either a request for proposal or competitive sealed bids.
+There are exceptions defined in the Procurement Code that have their own requirements.
+All procurement processes that result in this level of spending with a vendor are generally
+subject to either review or approval by the relevant purchasing agent. In the absence of the
+Procurement Code, purchases are governed only by departmental, self-imposed rules.
+After the scope period, OHS sought and obtained approval to participate in a cooperative
+purchasing master agreement with CORT Business Services Corporation. The cooperative
+request review states it will save approximately 21.6% of the total cost. Applying that same
+expected savings percentage to the amount spent during the period that the agreement
+was active and not used, OHS could have saved approximately $197,117.47 on the
+$912,580.89 spent. Furniture obtained by OHS during the scope period was purchased and
+given to residents. A disagreement existed between Metropolitan Nashville departments
+on whether this was allowable. Metropolitan Nashville Code states how surplus property
+will be defined and disposed of.
+The Procurement Code mitigates purchasing risks for the Metropolitan Nashville
+Government. When not applied, and with no approved comprehensive alternative
+procurement process, spending risks increase substantially. The Procurement Code was
+developed over time with input from subject matter experts to ensure transparent, fair, and
+efficient procurement of goods and services. Departments do not have the expertise,
+infrastructure, and personnel to create and implement a process like the Procurement
+Code. Finally, the creation of an alternative procurement process without a governing
+body, such as the Procurement Standards Board, undermines Metropolitan Nashville
+governance of public funds, reducing both transparency and accountability. OHS spending
+excluded from the Procurement Code will be subject to much greater risks of waste, fraud,
+and abuse than the Metropolitan Nashville Government would otherwise accept.
+
+Criteria:
+   •   The Green Book—Principle 7—Identify, Analyze, and Respond to Risks
+   •   The Green Book—Principle 10—Design Control Activities
+   •   The Green Book – Principle 12 – Implement Control Activities
+   •   Metropolitan Nashville Regulations to the Procurement Code
+   •   Metropolitan Nashville Code of Ordinances, Title 4: Procurement Code
+
+Risk Level:
+High
+
+Recommendations:
+   1. OHS should work with Metropolitan Nashville Finance and Metropolitan Nashville
+      Legal to identify potential categories of non-procurement payments and propose
+      alternative procurement processes that mitigate the relevant risks to the same
+      degree as the standard procurement process. The categories of exemption and the
+      proposed alternative procurement process should then be granted approval by the
+      Procurement Standards Board.
+   2. OHS should work with Metropolitan Nashville Finance and Metropolitan Nashville
+      Legal to determine ownership of furniture currently in the possession of clients.
+
+Management Response:
+  Accept
+  Departmental Transition and Existing Practices
+  As a newly established department, the Office of Homeless Services (OHS) inherited
+  payment procedures, procurement practices, and operational workflows previously
+  established and utilized within Metro Government. These processes were developed by
+  an existing Metro unit with established relationships and coordination with the Office of
+Management and Budget (OMB). As OHS staff identified potential procedural concerns,
+meetings were initiated with the appropriate Metro departments to seek clarification and
+address those concerns.
+Legislative Authorization and Financial Guidance
+Metro Council Resolution RS2022-1699 authorized funding for furniture assistance,
+rental assistance, and landlord incentives, establishing the legislative basis for these
+expenditures.
+OHS subsequently received guidance from the appropriate Metro department that rental
+and furniture assistance qualified as Specific Assistance to an Individual and therefore
+did not require the standard competitive procurement process.
+OHS was also formally advised, through multiple meetings, that payments should be
+made directly to landlords and furniture suppliers rather than distributing funds directly
+to individuals. This approach was intended to strengthen financial accountability,
+reduce risk, and ensure funds were used for their intended purposes.
+Strengthening Procedures and Accountability
+OHS recognizes the importance of strengthening more formal, clearly documented
+procedures for providing timely assistance to vulnerable individuals, particularly when
+urgent or life-saving interventions are necessary.
+We welcome the opportunity to continue working collaboratively with Metro Finance,
+Metro Legal, and other appropriate departments to review and strengthen existing
+processes. Our goal is to establish a consistent, transparent, and accountable
+framework that supports the operational needs of OHS while providing guidance for
+other Metro departments responding to similar circumstances.
+This collaborative approach will help ensure that essential assistance can be delivered
+responsibly, efficiently, and in accordance with Metro's financial and procurement
+requirements.
+Estimated Implementation Date:
+June 30, 2027
+Observation B: Contractual Spending and Purchase Orders
+A review of invoice spending with vendors exceeding $50,000 identified incorrect
+accounting categorization, contract issues, and failure to follow the Procurement Code.
+Of the vendors that OHS spent more than $50,000 with during the scope period, excluding
+rent related vendors, the following issues with contractual spending based on available
+contracts and OHS invoice accounting were noted.
+Exhibit D: Contractual Spending Issues
+      Identified Issue      Issue Count        Total Spent in Scope Period ($)
+ No contract                      3                               1,345,497.36
+ Contract Scope                   1                                 225,090.00
+ Incorrect Resolution             2                                 216,992.48
+ Exceeded contract limit          2                                 175,324.83
+ Resolution Missing               4                                 133,122.93
+ Incorrect Fund                   2                                  25,226.51
+                      Total      14                              2,121,254.11
+Source: Oracle R-12
+
+   •   Incorrect resolution and incorrect fund identify spending expensed in the wrong
+       subaccount or fund.
+   •   Resolution missing identified instances when the invoice should have been
+       expensed under a resolution but was not.
+   •   Contract maximum identified instances where contract limits were exceeded by
+       invoices paid.
+   •   Resolution missing identified instances where expenses were not appropriately
+       accounted for by resolution.
+   •   No contract identified purchasing that should have been incurred using a contract,
+       but no contract was present.
+   •   Contract scope identified instances where the costs incurred by OHS were not
+       within the scope of the contract used. Therefore, the contract should have been
+       updated or newly acquired to include the appropriate services.
+Additionally, OHS did not use purchase orders when required for almost all reviewed
+spending. The Metropolitan Nashville Procurement Code establishes rules for the
+solicitation process. Generally, the solicitation method is a function of the anticipated
+amount that will be spent. An associated purchase order would be expected for each
+invoice paid. Purchase orders provide approval and facilitate monitoring of contract limits.
+Of those vendors where a purchase order was expected, OHS paid 293 invoices totaling
+$3,291,744.30 without a purchase order. Of that same group of vendors, OHS paid 108
+invoices, utilizing 60 purchase orders, totaling $267,794.94 with 3 vendors. Amazon was
+represented in both groups.
+Exhibit E: Missing Purchase Orders
+              Vendor               Contract              Invoices Paid Without    Total ($)
+                                    Type                    Purchase Orders
+ CORT Furniture Rental                    None                        28         1,066,518.94
+ PARK CENTER, INC.*                       Contract                    26          379,875.36
+ The Village at Glencliff                 Contract                    14          298,220.00
+ Randstad North America Inc dba Contract                              56          294,359.62
+ Randstad USA LLC
+ Universal Protection Service LLC Contract                            22          255,358.48
+ dba Allied Universal Security
+ Services
+ Mobility Solution LLC                    Contract                    7           225,090.00
+ WellSky Corporation                      Contract                    11          210,163.59
+ Shared Hospital Services                 None                        13          181,654.89
+ Corporation
+ METRO NASHVILLE (WeGo)                   MOU                         10          127,715.00
+ WAYFAIR LLC                              None                        10           97,323.53
+ Gordon Food Service, Inc.                Contract                    79           86,226.87
+ Premiere Building Maintenance            Contract                    9            52,158.70
+ Corporation
+ Amazon Capital Services, Inc.            Purchase                    8            17,079.32
+                                          Agreement
+                                 Total                               293         3,291,744.30
+Source: Oracle R-12
+*Only Park Center’s procurement contract related invoices are included.
+
+Failure to utilize purchase orders, obtain contracts, and appropriately use existing
+contracts, increases the risk of not properly approving, tracking, and monitoring
+contractual spending. The procurement process must be followed to ensure legal
+compliance and effective and efficient use of taxpayer money.
+
+Criteria:
+    •   The Green Book—Principle 10—Design Control Activities
+    •   The Green Book – Principle 12 – Implement Control Activities
+    •   Metropolitan Nashville Regulations to the Procurement Code
+    •   Metropolitan Nashville Code of Ordinances, Title 4: Procurement Code
+
+Risk Level:
+High
+Recommendation:
+OHS should ensure the Procurement Code is followed for all applicable purchases. OHS
+should create and implement processes to ensure expenditures are properly categorized
+and tracked. OHS should document the processes developed in policies and procedures.
+
+Management Response:
+  Accept
+  Departmental Context and Procedural Improvements
+  As a newly established department, the Office of Homeless Services (OHS) inherited
+  fiscal, procurement, and payment procedures developed during its transition from the
+  former department. These procedures were established with guidance from personnel
+  experienced in Metro's financial and budgetary processes and were intended to support
+  the immediate operational needs of the department.
+  OHS recognizes the importance of strengthening these inherited practices to ensure
+  consistency, accountability, and compliance. We concur with the audit's
+  recommendations and are strengthening formalized internal controls through
+  comprehensive Policies and Procedures Manual. This manual will provide clear
+  guidance for categorizing, tracking, and administering funds in accordance with the
+  Metropolitan Procurement Code and applicable financial requirements.
+  Departmental Transition and Timeline
+    •   2021: Metro Council approved $50 million in funding. Many of the associated fiscal
+        and administrative processes were established under the former department.
+    •   2023: OHS became an independent department, assuming responsibility for
+        existing financial processes while responding to the immediate needs of individuals
+        experiencing homelessness.
+    •   2024: Final contracts associated with the original funding were executed.
+
+  Strengthening Support for New Departments
+  OHS also recognizes an opportunity for Metro-wide improvement. Formal fiscal and
+  procurement onboarding was not provided when the department was established. We
+  recommend that Metro implement standardized administrative training and guidance for
+  all newly created departments to ensure a clear understanding of Metro’s financial
+  practices, procurement requirements and internal controls from the outset.
+  Estimated Implementation Date:
+  OHS has already started this and will complete by April 2027
+Observation C: Rent Invoices
+A review of invoices for landlords paid more than $50,000 showed lack of compliance with
+OHS policies and instances of overpayment and duplicate payment. The review was made
+more difficult by the lack of comprehensive policies and sufficient information maintained.
+OHS rent and rent-related payments were primarily expensed under RS2022-1699 and
+RS2024-490 from ARPA funds. Based on the resolution exhibits, the payments appeared to
+conform with the resolutions. Additional rent and security deposit payments were
+expensed from grant funding, specifically the Metropolitan Development and Housing
+Agency (MDHA) grant. The payments appeared to conform with the relevant resolutions
+accepting the MDHA grant. Rent-related payments are payments for security deposits,
+application fees, minor repairs, and sign-on bonuses.
+Exhibit F: Rent Invoices Policy Violations
+        OHS Policy                 Policy Violation            Count of       % of Total
+                                                                Policy
+                                                              Violations^
+ OHS Invoice Processing     Paid $600 for a security            1 of 143         0.7%
+ Policy                     deposit, exceeding $500 limit
+ OHS Invoice Processing     Paid $500 or more for security      6 of 143         4.2%
+ Policy                     deposit invoiced at $450
+ OHS Invoice Processing     Required supporting                   5 of 5         100%
+ Policy                     documentation for minor
+                            repairs not included
+ OHS Invoice Processing     Invoice cover sheet not             155 of 230       67.4%
+ Policy                     included (all rent invoices for
+                            more than one individual did
+                            not include a cover sheet)
+ OHS Invoice Processing     Lease addendum supporting            9 of 28        32.1%
+ Policy                     rent payment amount not
+                            provided
+ Landlord Investment        Exceeded the combined limit         3 of 143         2.1%
+ Incentives Policies and    of $500 per household to cover
+ Procedures                 application fees and security
+                            deposits
+ Sign-On Bonus Policy       Overpayment based on vendor           2 of 83        2.4%
+                            eligibility
+ Fair Market Rent Limit*    Exceeded limit                      1 of 230         0.4%
+ Length of Rental           Exceeded 12-month limit for          2 of 58         3.4%
+ Assistance*                an individual
+ MRRF Invoicing Policy      Client name was incorrect on        4 of 230         1.7%
+                            invoice
+ MRRF Invoicing Policy      Unit rented missing from            20 of 230        8.7%
+                            invoice
+Source: OIA Analysis
+* This is treated as a policy by OHS, but it is not clearly referenced in the available policies
+^ The denominator is the number of instances the policy applied to in the population reviewed.
+
+Instances of duplicate payments were noted during invoice review. Some invoices existed
+that exceeded the $2,500 limit for minor repair; however, OHS did not pay in excess of the
+policy limit. Additionally, payments for first month's rent followed MDHA grant
+requirements despite OHS policies not incorporating this requirement.
+Exhibit G: Rent and Rent-Related Invoice Duplications
+     Duplicate Category            Duplicate Count                           Excess Amount Paid ($)
+ Sign-On Bonus                            6                                          2,750
+ Security Deposits                        4                                          2,100
+ Rent                                     1                                          1,400
+ Total                                    11                                         6,250
+Source: OIA Analysis
+
+OHS did not maintain records to enable reperformance of their invoice process.
+Information required to enforce policy such as the rented unit’s size, applicable free
+market rent limits, specific property location, length of time a client received rental
+assistance, and other relevant information was not readily available. Whether this
+information was available to or used by OHS in their invoice process could not be
+determined.
+Failure to adequately describe and enforce internal controls through policies and
+procedures increases the risk of spending not conforming with management’s intentions
+and the program’s goals.
+
+Criteria:
+    •   The Green Book—Principle 10—Design Control Activities
+    •   The Green Book – Principle 12 – Implement Control Activities
+
+Risk Level:
+High
+
+Recommendation:
+OHS should implement and document a standardized review process that can be
+reperformed for rent and rent-related invoices.
+
+Management Response:
+   Accept
+   As noted above, the Office of Homeless Services (OHS) is committed to strengthening a
+   consistent, standardized review process for all rental and rent-related invoices to
+   strengthen accuracy, accountability, and compliance.
+   As a newly established department, OHS has taken steps to strengthen its financial
+   operations, including supporting finance staff in completing state-regulated training and
+obtaining relevant certifications. We are also reviewing staff responsibilities and
+workflow procedures to identify opportunities for greater efficiency and consistency.
+Recognizing that invoice verification and tracking challenges extend beyond OHS, we
+encourage Metro to establish an interdepartmental working group to develop consistent
+standards and best practices across departments.
+While supporting this broader effort, OHS will continue strengthening its internal
+controls, providing targeted staff training, and documenting a step-by-step invoice
+verification process in its official Policies and Procedures Manual. These improvements
+will ensure that invoice reviews are properly documented, independently verifiable, and
+consistently applied.
+Estimated Implementation Date:
+Due to the many departments that would need to be involved we target June 2027
+Observation D: Metro Rapid Response Fund Policies and Procedures
+OHS’ policies and procedures for the Metro Rapid Response Fund were ad-hoc and
+disconnected documents. Although the specific name Metro Rapid Response Fund was
+given to the underlying process recently, rent and rent-related spending predated this
+designation.
+The policies and procedures for the Metro Rapid Response Fund were spread among
+several different documents. Each individual document was a stand-alone description of
+OHS policies and did not reference other documents. Many of the documents lacked
+implementation dates and revision records to determine when policies were applicable.
+The processes were often unclear, lacking specifics on who was responsible for ensuring
+various policies would be followed and who was responsible for completing procedures or
+process steps. Criteria were often either not defined or vaguely written. Management
+decisions were delegated to staff or service providers. At times, policies conflicted, and
+various forms and procedures described in interviews were not recorded in the policies
+and procedures documentation.
+The Metro Rapid Response Fund is a Metropolitan Nashville response to homelessness
+and OHS has the authority to create its own program framework. However, the US Housing
+and Urban Development department has established policy frameworks that are
+comprehensive and well designed to mitigate various risks. OHS policies and procedures
+did not appear to reference the established frameworks.
+The OHS Metro Rapid Response Fund policies and procedures do not appear to mitigate
+risks in the following high-risk areas:
+   1.   Housing unit safety and quality: criteria, monitoring, and documentation
+   2.   Eviction outcomes: notification and documentation, potential mitigation steps
+        prior to eviction outcome, next steps if eviction occurs
+   3.   External communication: communication with services providers, clients, and
+        landlords
+   4.   Landlord participation: agreements, expectations and related communication,
+        and documentation
+   5.   Policies and procedures: key terms, creation and updates, and internal
+        communication
+   6.   Financial measurements: per client expenditure, funding sources and related
+        tracking, vendor specific tracking
+   7.   Procurement: fraud, waste and abuse concerns, legal compliance, and effective
+        use of funds.
+Insufficient program frameworks increase liability and reputational risks for OHS and the
+Metropolitan Nashville Government. Additionally, risks extend to individuals served and
+vendors utilized.
+Criteria:
+   •   The Green Book—Principle 10—Design Control Activities
+   •   The Green Book – Principle 12 – Implement Control Activities
+   •   The Green Book—Principle 14—Communicate Internally
+   •   The Green Book – Principle 15 – Communicate Externally
+   •   The Green Book – Principle 16 – Perform Monitoring Activities
+
+Risk Level:
+High
+
+Recommendation:
+OHS should design and document a comprehensive program framework for the Metro
+Rapid Response Fund to mitigate risks. Framework should be well documented and should
+reference HUD policies as needed to ensure all risks are considered.
+
+Management Response:
+  Accept
+  Program Development and Strengthening Internal Controls
+  Office of Homeless Services recognizes that transitioning a successful pilot initiative
+  into a sustainable program strengthening policies, procedures, and internal controls.
+  The Metro Rapid Response Fund was established to provide timely, flexible housing
+  assistance to individuals experiencing homelessness. Its innovative approach to
+  addressing urgent housing needs has received national recognition and demonstrated
+  the value of responsive local government. Throughout the pilot, OHS has worked with
+  technical assistance providers to evaluate and strengthen the program's structure and
+  operations.
+  As the pilot approaches completion, OHS agrees that further formalizing its policies and
+  procedures will strengthen accountability, consistency, and long-term sustainability.
+  We are committed to finalizing a comprehensive program framework that incorporates
+  established best practices, risk assessments, clear administrative responsibilities, and
+  appropriate financial controls. These standards will be documented in the department's
+  official Policies and Procedures Manual.
+  Recognizing that these procedures may have implications for other Metro departments,
+  OHS also recommends establishing an interdepartmental working group to evaluate
+  broader impacts and promote consistent administrative standards across Metro
+  Government.
+  Estimated Implementation Date:
+  The pilot program has concluded, and OHS has revised the policy based information
+  gathered. The updated policy is awaiting final internal review before going to Metro Legal
+  and Metro Finance, with an anticipated completion date of June 2027
+Observation E: Grantee Invoices
+Although OHS had a practice of reviewing supporting documentation for grant invoices, the
+supporting documentation accepted by OHS was insufficient, the inconsistency of
+contractual cost categories impeded the review process, and the review method was
+questionable.
+Review was limited to the documentation maintained by OHS, not that maintained by the
+relevant grantee. Although the grantee’s documentation may be reviewed by the
+Metropolitan Nashville Finance Office of Financial Accountability on a sample basis, their
+review is intended to be a second level review and is dependent upon departments
+performing detailed grant monitoring.
+Grant contract costs are allocated to cost categories, which are documented in the
+contract, along with the expected expenditure per category. As the nonprofit incurs
+expenses, specific expense line-items are allocated to cost categories. Supporting
+documentation depends on the type of expense incurred but, for the purposes of grant
+expenditure reporting, it is generally documentation evidencing a specific expense
+incurred by the nonprofit was valid and allowable.
+The Metro Nonprofit Grants Manual, published by the Metropolitan Nashville Finance
+department, provides guidance regarding cost categories and supporting documentation
+criteria for entities receiving grant funding and departments administering funding. The
+guidance assists departments and grantees in maintaining compliance with Metropolitan
+Nashville Code, Tennessee laws, the provisions of the Federal Office of Management and
+Budget circulars, and other government-wide common rules applicable to grants. The
+manual notes the appropriate department will review submitted invoices.
+Inconsistent cost categories across OHS grant contracts magnified minor cost category
+consistency issues in the Metro Nonprofits Grants Manual and grant invoice templates.
+   •   4 of the 25 (16%) grant contracts reviewed combined cost categories in the grant
+       spending plan or contract summary.
+   •   6 of the 25 (24%) grant contracts reviewed created cost categories that do not exist
+       in the manual.
+   •   4 of the 25 (16%) grant contracts reviewed did not include the wages and salary
+       expense category despite all four contracts appearing to require staff in some
+       capacity.
+   •   5 of the 25 (20%) grant contracts reviewed did not include the taxes and benefits
+       category, of which four were those referenced above that appeared to require staff
+       in some capacity and the last grant contract already included the wages and salary
+       expense category.
+A combination of cost categories removes valuable information from the review process
+and hinders OHS funding oversight. The introduction of cost categories that do not follow
+the manual requires additional judgements be made by OHS and the nonprofit.
+There was general confusion regarding the implementation of indirect costs. Indirect costs
+are defined by the Metro Nonprofit Grants Manual as costs of an organization that are not
+readily assignable to a particular program but are necessary to the operation of the
+organization and the operation of the grant program. The costs must be reasonable,
+necessary, and charged or allocated equitably based on the benefit received. The
+allocation should be documented in an organization’s cost allocation plan accompanying
+the budget in the application packet. Allocation plans were missing from all grant
+contracts reviewed (see observation F). OHS understood indirect costs to be an additional
+amount charged based on the invoice total – similar in calculation to a sales tax. Due to a
+lack of allocation plans, it was unclear how any allocated cost was determined. OHS
+accepted any allocation percentage from the grantee as allowable.
+Additionally, required advance approvals for equipment costs were not obtained. OHS was
+not aware of the requirement. OHS did not maintain supplier or vendor lists for each
+nonprofit by contract. OHS was therefore unable to distinguish between expected and
+unexpected expenses when supporting documentation was reviewed. OHS did not know
+which grantee employees would be charged and in what amount to each grant contract.
+OHS was therefore unable to distinguish when grants were over or undercharged for salary
+and related expenses. In addition, the method of determining when salary costs would be
+invoiced by the grantee varied: when paid versus when incurred.
+Finally, OHS did not maintain evidence of grant invoice supporting documentation review.
+The grantee invoice population, 363 invoices, was randomly sampled. From each of the 47
+invoices sampled, a cost category was then randomly selected for review of the supporting
+documentation provided. The results are summarized as follows:
+Exhibit H: Sampled Invoices Exceptions
+                             Review                                    Count   % of Total
+ Cost Category had insufficient supporting documentation                37       79%
+ Invoice sampled did not include line-item breakdown of cost            15       32%
+ Cost category used was not present in the contract                      4        9%
+Source: OIA Analysis
+
+Invoices and associated support often contained more than 100 pages of documentation
+and had no organization tying cost categories to specific expenses. Inclusion of the
+breakdown greatly simplifies the review process and provides a check of whether or not
+the required documentation totals as expected.
+Grant contracts that deviate from the Metro Nonprofit Grants Manual increase the risk of
+ineffective grant monitoring. Additionally, disorganized or insufficient grant invoice
+documentation and review increase the risk of ineffectively monitoring grant spending.
+
+Criteria:
+    •   The Green Book—Principle 10—Design Control Activities
+    •   The Green Book – Principle 12 – Implement Control Activities
+    •   OHS Grant Contracts
+   •   Metro Nonprofit Grants Manual
+
+Risk Level:
+High
+Recommendations:
+   1. OHS should create, document, and implement a standardized review process for
+      grant invoices.
+   2. OHS should utilize standard reimbursement categories for OHS grant contracts
+      subject to the provisions of the Metro Nonprofit Grants Manual. If needed,
+      collaborate with Metropolitan Nashville Finance and Metropolitan Nashville Legal to
+      clearly define non-conforming cost categories in contracts.
+
+Management Response:
+  1. Accept
+     The Office of Homeless Services (OHS) accepts this recommendation and
+     recognizes that effective grant administration depends on clear, consistent, and well-
+     documented administrative processes.
+       OHS recognizes that greater clarity and consistency in grant administration
+       requirements across Metro departments would benefit both departmental staff and
+       nonprofit service providers.
+       OHS will strengthen, inform and share a revised invoice review process to align with
+       applicable Metro requirements. This process will guide clear staff responsibilities,
+       documentation requirements, verification procedures, and approval protocols to
+       strengthen accountability, consistency, and compliance.
+       OHS will continue collaborating with Metro Finance and other appropriate
+       stakeholders to promote consistent grant administration and incorporate applicable
+       updates to the Metro Nonprofit Grants Manual as they become available.
+       Through ongoing staff training, documented procedures, and strengthened internal
+       controls, OHS will support responsible stewardship of public funds while maintaining
+       effective partnerships with nonprofit service providers.
+       Estimated Implementation Date:
+       The department is actively participating in training related to grant administration and
+       compliance. OHS will develop and implement standardized grant invoice review
+       procedures and incorporate applicable revisions to the Metro Nonprofit Grants
+       Manual as they become available.
+       Target Completion Date: June 30, 2027
+2. Accept
+  The Office of Homeless Services (OHS) accepts this recommendation and will use
+  standard reimbursement categories for grant contracts subject to the Metro
+  Nonprofit Grants Manual.
+  Where non-conforming cost categories are necessary like the life-saving
+  interventions for the critical needs of unhoused Nashvillians, OHS will collaborate
+  with Metro Finance and Metro Legal as needed to clearly define those categories in
+  contracts.
+  OHS will update these procedures in its Policies and Procedures Manual and provide
+  appropriate staff training. OHS will continue collaborating with Metro Finance and
+  other appropriate stakeholders to promote consistent grant administration and
+  incorporate applicable updates to the Metro Nonprofit Grants Manual as they
+  become available.
+  Estimated Implementation Date:
+  The department is actively participating in training related to grant administration and
+  compliance. OHS will implement standard reimbursement categories and
+  procedures for defining non-conforming cost categories in applicable grant contracts
+  and incorporate applicable revisions to the Metro Nonprofit Grants Manual as they
+  become available.
+  Target Completion Date: June 30, 2027
+Observation F: Nonprofit Appropriations Documentation
+Required nonprofit appropriations documentation is not retained as required. There was
+confusion regarding who is responsible for maintaining this documentation. OHS is the
+only entity that provided any of the required documentation upon request.
+Metropolitan Nashville appropriations to nonprofit organizations are based on TCA § 7-3-
+314 and TCA § 6-54-111. Metropolitan Nashville Code 5.04.070(C) stipulates
+documentation requirements for appropriations made to nonprofit organizations:
+     The information required in subsection B of this section shall be
+     retained in the metropolitan clerk's office and shall be available for
+     public inspection during regular business hours.
+When initially contacted for documentation, the Metropolitan Clerk recommended
+contacting the Grants Coordination Division of Metropolitan Nashville Finance to locate
+the documentation. The Grants Coordination Division of Metropolitan Nashville Finance
+stated they only collect, review, and retain the required support per Metropolitan Nashville
+Code 5.04.070 for a limited number of direct appropriations listed under an administrative
+business unit in the budget ordinance. They recommended we contact the department
+awarding the grant.
+The Metropolitan Nashville Code only identifies the Metropolitan Clerk’s office as
+responsible for maintaining this documentation. The Metropolitan Clerk explained that
+advice had been given that the documentation requirements depend on the source of the
+funds. However, Metropolitan Nashville Code requirements are written as applying
+whether the appropriation was funded via a resolution or included in the budget ordinance.
+Other avenues of appropriating funding that avoid the requirements may exist; however,
+such avenues, if available and utilized, would reduce transparency and accountability.
+Responsibility for ensuring that the documentation is provided to the Metropolitan Clerk
+for recording was unclear. Documentary requirements must be met prior to the
+appropriation of funding. Metropolitan Nashville Council should be in possession of the
+necessary documentation prior to the appropriation of funding. The documentation should
+be passed on with the other relevant resolution or bill documentation recorded by the
+Metropolitan Clerk.
+A request for the required documentation for OHS grant contracts resulted in the following
+exceptions based on documentation provided by OHS.
+Exhibit I: Grant Contract Required Documentation
+             5.04.070 Subsection B           Grants Missing              % of Total Grants
+                                             Documentation                  Reviewed
+              Charter, bylaws, etc.                 2                           8%
+   Statement of nature & extent of program         15                           60%
+   Proposed budget including other funding         25                          100%
+                     sources
+          Audited financial statements            11*                          44%
+Source: OHS Documentation
+*For 2 of the 11 contracts OHS did not have audited financial statements, and for the other 9 OHS
+did not have audited financial statements for the applicable period.
+The required documentation is necessary to properly inform Metropolitan Nashville
+Council when choosing which nonprofit organizations to allocate funding. Failure to
+maintain this required documentation reduces legal compliance and reduces the
+department’s ability to efficiently and effectively allocate resources. OHS cannot
+effectively monitor expenses without information regarding other sources of funding and
+the grant allocation plan.
+
+Criteria:
+   •   The Green Book—Principle 10—Design Control Activities
+   •   The Green Book – Principle 12 – Implement Control Activities
+   •   TCA § 7-3-314 and TCA § 6-54-111
+   •   Metropolitan Nashville Code 5.04.070
+
+Risk Level:
+High
+
+Recommendations:
+  1.  The Metropolitan Clerk should collaborate with the Metropolitan Nashville Council
+      and the Metropolitan Department of Law to create and implement a process for
+      retaining required nonprofit appropriation funding documentation.
+   2. OHS should create and implement a process to retain copies of required
+      documentation for grants. OHS should document this process in policies and
+      procedures.
+
+Management Response:
+  Metropolitan Clerk:
+  1. Accept
+       The Metropolitan Clerk’s Office agrees that the Council should be in possession of
+       the necessary documentation prior to adopting legislation that appropriates grant
+       funding for non-profit organizations. We will collaborate with the Council Office and
+       the Department of Law to ensure that all legally required documentation is included
+       with the proposed legislation prior to filing for Council consideration.
+       Estimated Implementation Date:
+       October 1, 2027
+Office of Homeless Services:
+2. Accept
+   As recommended above, Office of Homeless Services (OHS) accepts this
+   recommendation and is committed to strengthening grant documentation and
+   record retention practices.
+   OHS will strengthen the standardized process for collecting, reviewing, and retaining
+   required grant documentation, including supporting invoices, approvals, and other
+   records necessary to verify expenditures and compliance.
+   These procedures will be incorporated into the department’s Policies and
+   Procedures Manual, establishing staff responsibilities, documentation requirements,
+   retention standards, and verification processes. OHS will provide appropriate staff
+   training. OHS will continue collaborating with Metro Finance and other appropriate
+   stakeholders to promote consistent grant administration and incorporate applicable
+   updates to the Metro Nonprofit Grants Manual as they become available.
+   Estimated Implementation Date:
+   OHS has begun implementing onboarding, internal checklists, and oversight
+   processes for funded nonprofit agencies. OHS will build on these efforts to
+   implement grant documentation retention procedures.
+   Target Completion Date: April 30, 2027
+Observation G: Grantee Reporting
+Many of the required grantee reports were late or missing. Grant contracts generally
+include specific required reports: interim, final, and final expenditure. Interim reports are
+typically due no later than 180 days from the effective contract date. Final and expenditure
+reports are typically due no later than 45 days from the contract end date.
+Exhibit J: Grantee Reports Late or Missing
+           Report          Reports Late                Reports Missing            % of Total Reports
+ Interim Report                  8                            7                          71%
+ Final Report                    3                            0                          50%
+ Expenditure Report              1*                           4                          63%
+Source: OHS documentation
+* The final expenditure report was submitted but not considered complete due to not meeting expenditure
+report requirements.
+
+Interim and Final reports rarely included complete identifying information, which led to
+difficulty in identifying which grant contracts for those organizations with more than one
+grant contract complied. The review process for these reports was unclear.
+OHS grant contracts also lacked standardization in certain areas: reports required, report
+timelines, and report recipient.
+Exhibit K: Contract Variations
+                Grant Contract                            Count of Grant         % of Total Grant
+                                                            Contracts           Contracts Reviewed
+ No department identified for receipt of report                14                      56%
+ Modified Report Due Date                                      13                      52%
+ Interim or Final Report Not Required                           2                       8%
+Source: OHS Grant Contracts
+
+Some grant reports were directed to departments other than OHS, excluding those
+contracts that pre-date OHS’ existence as a separate department. In one instance an
+individual was listed as the recipient without reference to a department.
+Grant contract reports are intended to provide transparency, a summary of how funds
+were spent, and an overview of what was accomplished with funding. Consistent grant
+contractual reporting requirements, due dates, and receiving department designations
+ensures clarity of expectations for grantees and the departments responsible for
+monitoring grantees. Retention, organization, and review of reports help ensure
+accountability of grants recipients and an effective allocation of funds.
+
+Criteria:
+    •   The Green Book—Principle 10—Design Control Activities
+    •   The Green Book – Principle 12 – Implement Control Activities
+    •   The Metro Nonprofit Grants Manual
+    •   OHS Grant Contracts
+Risk Level:
+Medium
+
+Recommendations:
+   1. OHS should create, document, and implement a process for tracking, organizing,
+      and addressing missing grant contract reports. This process should address who is
+      responsible for reviewing reports and what analysis should be performed during that
+      review.
+   2. Clarify and standardize reporting requirements for OHS grant contracts subject to
+      the provisions of the Metro Nonprofit Grants Manual. Work with Metropolitan
+      Nashville Finance and Metropolitan Nashville Legal as needed to clarify which
+      reports are required, when they are required by, and which department(s) they
+      should be delivered to.
+
+Management Response:
+  1. Accept
+     Office of Homeless Services (OHS) accepts this recommendation and will strengthen
+     the standardized process for tracking and organizing required grant contract reports
+     and addressing missing reports.
+     The process will include non-profit reporting deadlines, assigned staff
+     responsibilities, monitoring requirements, documentation of review results, and
+     corrective action procedures for missing or incomplete reports.
+     OHS will incorporate these procedures into its Policies and Procedures Manual and
+     provide appropriate staff training. OHS will continue collaborating with Metro Finance
+     and other appropriate stakeholders to promote consistent grant administration and
+     incorporate applicable updates to the Metro Nonprofit Grants Manual as they
+     become available.
+     Estimated Implementation Date:
+     OHS has begun implementing onboarding, internal checklists, and oversight
+     processes for funded nonprofit agencies. OHS will build on these efforts to
+     implement grant report tracking, review, and follow-up procedures.
+     Target Completion Date: April 30, 2027
+
+  2. Accept
+     As noted above, Office of Homeless Services (OHS) accepts this recommendation
+     and will clarify and standardize reporting requirements for grant contracts subject to
+     the Metro Nonprofit Grants Manual.
+     OHS will review applicable contract templates and work with Metro Finance and
+     Metro Legal as needed to identify required reports, submission deadlines, and the
+     departments responsible for receiving them. These requirements will be clearly
+     communicated to nonprofit partners.
+OHS will document the procedures in its Policies and Procedures Manual and
+provide appropriate staff training. OHS will continue collaborating with Metro Finance
+and other appropriate stakeholders to promote consistent grant administration and
+incorporate applicable updates to the Metro Nonprofit Grants Manual as they
+become available.
+Estimated Implementation Date:
+OHS has begun implementing onboarding, internal checklists, and oversight
+processes for funded nonprofit agencies. OHS will build on these efforts to
+implement standardized grant reporting requirements.
+
+Target Completion Date: April 30, 2027
+Observation H: Financial Training
+The onboarding process for the Assistant Director of Administration, responsible for the
+financial processes at OHS, was minimal. The training mainly consisted of Metropolitan
+Nashville Human Resources new hire training. Financial training consisted of watching an
+R12 approver video explaining how to fulfill the system role. The limited financial-related
+training provided by OHS focused on the steps necessary for payments to be processed.
+Relevant documents and information not covered in the training included the following:
+   •   Metropolitan Nashville Finance Policies
+   •   Metropolitan Nashville Procurement Manual
+   •   Metropolitan Nashville Procurement Regulations
+   •   Metro Nonprofits Grants Manual
+   •   Metropolitan Nashville Code: specifically, sections pertaining to OHS, grant funds,
+       procurement, cold weather response etc.
+   •   Metropolitan Nashville contracts documentation
+   •   Metropolitan Nashville Finance contacts for questions
+
+In general, OHS did not have an established process for training those with financial
+responsibilities. If policies and procedures existed, they were not maintained and
+transferred. Since the creation of the OHS, key financial positions have experienced
+turnover.
+Inadequately trained financial staff increases the risk of waste, fraud, abuse, financial and
+legal noncompliance, and increases the likelihood that internal controls will not function.
+
+Criteria:
+   •   The Green Book - Principle 4 - Demonstrate Commitment to Competence
+   •   The Green Book - Principle 10 - Design Control Activities
+   •   The Green Book - Principle 12 - Implement Control Activities
+
+Risk Level:
+Medium
+
+Recommendation:
+OHS should create and implement training procedures for those responsible for financial
+processes. OHS should collaborate with Metropolitan Nashville Finance when developing
+training material. OHS should document the training process in policies and procedures.
+Management Response:
+ Accept
+ Office of Homeless Services accepts this recommendation and recognizes the
+ importance of consistent training, clearly documented procedures, and ongoing
+ professional development in maintaining strong financial oversight and compliance.
+ As a newly established department, OHS proactively sought guidance through regular
+ weekly and biweekly meetings with Metro's central administrative offices. Despite these
+ efforts, formal onboarding and structured training were limited, and OHS inherited
+ policies and procedures that required further development to fully support its
+ operational and compliance responsibilities.
+ To address these gaps, OHS has taken steps to strengthen staff knowledge and
+ accountability through Certified County Finance Officer (CCFO) training, recently
+ implemented Metro Finance 101 trainings, and other professional development
+ opportunities. Moving forward, OHS will strengthen and document comprehensive
+ department-wide training procedures for personnel responsible for financial operations,
+ and continued alignment with local, state, and federal requirements and best practices.
+ As reflected in our Key Performance Indicators (KPIs), OHS also encourages Metro-wide
+ standardized training and compliance framework for newly created departments.
+ Consistent, documented guidance from central administrative offices would help
+ ensure that departments receive clear direction, understand their regulatory
+ responsibilities, and establish appropriate internal controls from inception.
+ OHS remains committed to strengthening its internal practices while supporting broader
+ improvements that promote consistency, accountability, and responsible stewardship
+ of public resources across Metro Government.
+ Estimated Implementation Date:
+ OHS has already started this and will complete by April 2027
+Observation I: Budgeting and Accounting of Expenditures
+OHS budgeting and accounting of expenditures was not consistently performed and at
+times violated Metropolitan Nashville Finance policy. Additionally, expenses were often
+classified incorrectly.
+An object account specifies what allocated funding will be spent on during the budgeted
+year. For example, computer software, supplies, travel, or registration. In fiscal year 2024,
+27 object accounts had over $10,000 in spending without a corresponding budget. In fiscal
+year 2025, 51 object accounts had over $10,000 in spending without a related budget.
+Specific budgetary requirements apply to business units set up to track funds where OHS
+is the grantee. Finance Policy 5.4 Grant Drawdown and Reimbursement states, in part, the
+following:
+       Departmental recipients may not request grant revenue as either
+       drawdown or reimbursement until the grant award has been received
+       and accepted by Metro Council and a business unit has been setup
+       and the budget has been established in the general ledger.
+A failure to budget for these grants constitutes a violation of Finance Policy 5.4.
+During the scope period, six business units were used to track funding where OHS was the
+grantee. The number of grantee object accounts not budgeted by fiscal year were as
+follows.
+Exhibit L: Budgeting of OHS Grantee Object Accounts
+     Fiscal Year          Object Accounts Used Not              % of Total Grantee Object
+                                  Budgeted                           Accounts Used
+          2024                       44                                    100%
+          2025                       32                                    91%
+ 2026 period to date                 28                                    93%
+Source: Oracle R12
+
+As of the scope period, actual spending did not exceed total available funding for the OHS
+ARPA resolutions reviewed.
+Identified reclassification entries for the scope period were reviewed and categorized. For
+the categorization used in the table below:
+   •   The journal entry was determined to be a correction of a prior error if a correct initial
+       transaction would not have required a later entry.
+   •   The journal entry was determined to be an error if a later journal entry in the scope
+       was created to correct it.
+   •   The journal entry was classified as not an error if it did not fall into either error
+       category.
+Potential errors corrected outside of the scope period but applicable to the scope period
+would not have been identified by this method. The errors were generally due to an initial
+incorrect expense categorization.
+Exhibit M: Identified Reclassification Entries by Category
+      Reclassification           Reclassification         % of Total              Amount
+       Categorization              Transactions            Affected             Affected ($)
+ Correction of Prior Error              28                   61%                1,757,570.64
+ Not an Error                           16                   35%                1,115,598.60
+ Made in Error                           2                    4%                  153,716.24
+Source: OIA Analysis
+
+Journal entry corrections help ensure accurate reflection of funds. However, corrections
+also hinder transparency. Corrections related to invoice expense categorization move only
+the dollar amount and not the underlying invoice.
+The identified errors in budgeting and expense categorization impact OHS’ ability to ensure
+expenditures are properly tracked and monitored. If not corrected, these deficiencies may
+result in expenditures that exceed appropriated funding resulting in potentially costly
+corrections in the future and continued violation of Metropolitan Nashville Finance policy.
+
+Criteria:
+    •   The Green Book—Principle 10—Design Control Activities
+    •   The Green Book – Principle 12 – Implement Control Activities
+    •   Metropolitan Nashville Finance Department Policy 5.4: Grant Drawdown and
+        Reimbursement
+
+Risk Level:
+Medium
+
+Recommendations:
+    1. OHS should institute a budgetary process that ensures funds are properly budgeted
+       each year in accordance with Metropolitan Nashville Finance policies. The process
+       should be documented in policies and procedures.
+    2. OHS should create and implement training procedures for those responsible for
+       financial processes. OHS should collaborate with Metropolitan Nashville Finance
+       when developing training material. OHS should document the training process in
+       policies and procedures.
+
+Management Response:
+        Accept
+        As noted above, Office of Homeless Services accepts this recommendation and
+        recognizes the importance of structured training, clearly documented procedures,
+        and consistent guidance in maintaining financial accountability and compliance.
+        As a newly established department, OHS proactively sought guidance through
+        regular weekly and biweekly meetings with Metro's central administrative offices.
+        Despite these efforts, formal onboarding and comprehensive training were limited,
+        and OHS inherited policies and procedures that did not fully address its operational
+and compliance needs. In some instances, the guidance received lacked the clarity
+and consistency necessary to ensure alignment with applicable requirements.
+To address these gaps, OHS has pursued CCFO training and other professional
+development opportunities to strengthen staff knowledge and financial oversight.
+OHS will also review, strengthen, implement, and document comprehensive training
+procedures for all personnel responsible for financial operations, incorporating
+continued applicable local, state, and federal requirements.
+As reflected in the department's Key Performance Indicators (KPIs), OHS
+recommends that Metro establish a standardized onboarding, training, and
+compliance framework for newly created departments. Formal guidance, consistent
+administrative support, and ongoing professional development would help
+departments establish effective internal controls from inception and maintain
+compliance as their operations evolve.
+OHS remains committed to strengthening its internal practices while supporting
+Metro-wide improvements that promote accountability, consistency, and responsible
+stewardship of public resources.
+Estimated Implementation Date:
+OHS has already started this and will complete by April 2027
+Observation J: Nonprofit and Charitable Registration Status
+Some organizations receiving OHS grant funding could not be confirmed as properly
+registered throughout the grant contract period. Metropolitan Nashville grant contract
+eligible organizations must be nonprofit, charitable organizations.
+According to the Office of the Tennessee Secretary of State Division of Business and
+Charitable Organizations, grants are considered contributions requiring organizations to
+register with the Charities Division. Although some organizations may be eligible for
+exemption, in general any organization that solicits or accepts donations, even when no
+funds are accepted, must register. The charitable and nonprofit registration status of OHS
+grant contract recipients was reviewed on the Tennessee Secretary of State’s website.
+Additional documentation was sought from OHS and the organizations to confirm required
+registrations when needed. Three organizations receiving OHS grant funding did not
+provide sufficient documentation to substantiate relevant registrations or exemption
+during the scope period. The available documentation did not confirm one organization’s
+nonprofit registration or charitable registration, one organization’s nonprofit registration,
+and one organization’s charitable registration.
+OHS is not responsible for whether organizations maintain applicable registrations;
+however, the cost reimbursements of grants are made on an ongoing basis per the terms of
+the grant contract. Organizations are required to maintain their registrations throughout
+the term of the grant contract, and the status can be monitored by the department.
+The requirements for nonprofit and charitable division registration help ensure only eligible
+and compliant organizations receive public funds. This registration reduces the risk of
+waste, fraud, and abuse along with reducing related reputational risk.
+
+Criteria:
+   •   The Green Book—Principle 10—Design Control Activities
+   •   The Green Book – Principle 12 – Implement Control Activities
+   •   The Green Book—Principle 13—Use Quality Information
+   •   The Metro Nonprofit Grants Manual
+   •   The Tennessee Charitable Solicitations Act
+   •   TCA § 7-3-314 and TCA § 6-54-111
+   •   Metropolitan Nashville Code 5.04.070
+
+Risk Level:
+Low
+
+Recommendation:
+OHS should create and implement a process of periodic review of grantee eligibility for
+ongoing grant funding. The process should be documented in policies and procedures.
+Management Response:
+ Accept
+ The Office of Homeless Services (OHS) accepts this recommendation and strengthens a
+ process for periodically monitoring non-profit grantee eligibility for ongoing grant
+ funding.
+ The process will establish review intervals, assigned staff responsibilities, applicable
+ eligibility criteria, supporting documentation, and procedures for addressing identified
+ eligibility concerns. Review results will be documented and retained.
+ OHS will incorporate these procedures into its Policies and Procedures Manual and
+ provide appropriate staff training. OHS will continue collaborating with Metro Finance
+ and other appropriate stakeholders to promote consistent grant administration and
+ incorporate applicable updates to the Metro Nonprofit Grants Manual as they become
+ available.
+ Estimated Implementation Date:
+ OHS has begun implementing onboarding, internal checklists, and oversight processes
+ for funded nonprofit agencies. OHS will build on these efforts to implement periodic
+ grantee eligibility review procedures.
+ Target Completion Date: April 30, 2027
+Government Auditing Standards Compliance
+We conducted this performance audit in accordance with generally accepted government
+auditing standards. Those standards require that we plan and perform the audit to obtain
+sufficient, appropriate evidence to provide a reasonable basis for our findings and
+conclusions based on our audit objectives. We believe that the evidence obtained provides
+a reasonable basis for our findings and conclusions based on our audit objectives.
+
+
+Scope
+The scope of this audit included the financial processes of the Office of Homeless Services
+from July 1, 2023, through September 30, 2025.
+The following areas were not included in the scope of the audit:
+   •   Payroll
+   •   Credit cards – addressed in the investigation report.
+   •   Portions of the landlord engagement fund – addressed in the investigation report
+   •   Reimbursements – addressed in the investigation report
+
+
+Methodology
+To achieve the audit objectives, auditors performed the following steps:
+   •   Reviewed applicable laws, regulations, and policies.
+   •   Interviewed key personnel.
+   •   Evaluated internal controls for financial processes currently in place.
+   •   Reviewed contracts, invoices, and supporting documentation for vendors exceeding
+       $50,000 during the scope period.
+   •   Reviewed sample selections to determine the effectiveness of internal controls.
+       Statistical attribute sample deviation rates can be projected to the population.
+   •   Analyzed financial data, accounting records, and OHS’ records.
+   •   Contacted relevant individuals at select nonprofits to request additional
+       information.
+   •   Considered information technology risks where applicable.
+   •   Considered risk of fraud, waste, and abuse.
+
+
+Audit Team
+Jeremy Waldorf, CFE, In-Charge Auditor
+Lauren Riley, CPA, CIA, CFE, CMFO, ACDA, Metropolitan Auditor
+Appendix A: Management Acknowledgement Letter
+Letter is presented on the following page.
+To: Lauren Riley, Metropolitan Auditor
+Re: Audit of the Office of Homeless Services
+Date: 11/02/2026
+Dear Ms. Riley,
+On behalf of the Metro Office of Homeless Services (OHS), I acknowledge receipt of the draft
+audit report and thank the Office of Internal Audit for its thorough review and
+recommendations.
+The Office of Homeless Services was established to strengthen Nashville’s coordinated
+response to homelessness and expand opportunities for individuals and families to achieve
+housing stability. As a newly established department, OHS assumed significant operational
+responsibilities while building its administrative infrastructure. During this transition, some
+financial and procurement practices were inherited without the formalized procedures,
+structured onboarding, and comprehensive training necessary to fully support a developing
+department.
+We recognize the importance of the findings outlined in this report and welcome the
+opportunity to strengthen our internal processes. The audit identifies areas where clearer
+policies, consistent financial oversight, staff training, and stronger documentation will better
+support our operations and accountability to the public.
+While these administrative improvements are necessary, they are also part of a broader
+story. OHS and its community partners have made meaningful progress connecting
+vulnerable Nashvillians to housing and essential services. We remain proud of that work and
+equally committed to ensuring the systems supporting it meet the highest standards of
+responsible public service.
+As outlined in our attached Management Response Matrix, OHS is committed to
+implementing recommendations, strengthening fiscal alignment, and working collaboratively
+with Metro Finance, Metro Legal, and other departments to establish clear, consistent, and
+sustainable procedures.
+We appreciate the work of the audit team and view this process as an opportunity to strengthen
+both our department and the services we provide. Our commitment remains unchanged: to
+serve Nashville with compassion, transparency, and responsible stewardship of public
+resources.
+Sincerely,
+
+April Calvin
+April Calvin
+Director
+Metro Office of Homeless Services
+
