@@ -5,6 +5,7 @@
   'use strict';
   const base = new URL('.', (document.currentScript && document.currentScript.src) || location.href).href;
   const REG = [{ match: /\/audit-financial-processes\.txt$/, map: 'ohs/pdf/audit-financial-processes.json', passages: 'ohs/pdf/passages-audit-financial-processes.json', pdf: 'https://archive.org/download/nashville-ohs-financial-processes-audit-2026-12-01/OHS-Financial-Processes-Audit-2026-12-01.pdf', pics: 'ohs/pdf/' },
+    { match: /\/mhrc-determination-2026-06-30-redacted\.pdf\.txt$/, map: 'ohs/pdf/mhrc-determination-2026-06-30-redacted.json', passages: 'ohs/pdf/passages-mhrc-determination-2026-06-30-redacted.json', pdf: 'https://archive.org/download/nashville-mhrc-title-vi-ohs-determination-2026-06-30/mhrc-determination-2026-06-30-redacted.pdf', pics: 'ohs/pdf/' },
     { match: /\/investigation-CASE2025-001\.txt$/, map: 'ohs/pdf/investigation-CASE2025-001.json', passages: 'ohs/pdf/passages-investigation-CASE2025-001.json', pdf: base + 'ohs/OHS-ARPA-Investigation-Report-CASE2025-001-2026-12-01.pdf', pics: 'ohs/pdf/' }];
   const companion = url => { try { const p = new URL(url).pathname; return REG.find(r => r.match.test(p)) || null; } catch { return null; } };
   const maps = new Map();
