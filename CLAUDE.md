@@ -4,3 +4,11 @@
 ## Stands alone
 A repo stands on its own. It never imports, links to, clones, fetches or depends on another repo, and never looks for one on disk. It may be handed a library or a data folder by whoever runs it (an argument, or an environment variable with no default), and without it refuses or states the gap. Never copy another repo's code or data in to satisfy this: that is the owner's call. The independence check in CI fails a change that adds such a link; a repo that still has links carries them in a recorded list that may only shrink, and says it is not yet independent.
 <!-- independence:end -->
+
+## Reading (for future agents)
+- One reading path: Panini, `readDocument` in `reader/reading.js`; `readFull` (`reader/reading-full.js`) composes claims, notes and acts on it. Read Panini's `HOW-WE-READ.md` and `CANON.md` before touching reading (where they name Zenodotus `native/`, the reader is now Panini's `reader/`).
+- Read whole documents. Never `lexicon: false` (`readFull` defaults to it, so pass `lexicon: "hyperlexicon"`), never a degraded read, never your own tokenizer, parser or word-list reader.
+- Check the result's gaps, `aliasReport` and the capacities used (`capacitiesOf`). A gap is a failure to fix, not to hide; a clean gap list is not proof.
+- The hyperlexicon is asked through a door whose server (`door.mjs`) is no longer on janus's main, so a read names `hyperlexicon_unanswered` unless a door is running. Tell the owner; do not switch the hyperlexicon off.
+- Natural-language mechanics go in Panini. General, experience-based work that runs in EOT (or gets us there) goes in khora, janus or penelope and writes to that instance's shared pharos log.
+- A full read is handed, in the environment: `PHAROS_HOME` and `PHAROS_REPO` (a pharos checkout), `PHAROS` (the instance's log; unset, pharos picks its own), `KHORA_JANUS_HOME` (a janus checkout), `KHORA_PRIORS_DIR` (language priors, published as a Zenodotus release), `FOLD_FEATCTX_DIR` (else Panini's `tables/`), `FOLD_SUPPORT_AUX` (`tables/support-aux.json`, for janus's clause cutting), `FOLD_LIBRARY` (optional data library).
